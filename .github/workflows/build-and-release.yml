@@ -69,7 +69,13 @@ jobs:
           MODEL_QUANT: ${{ vars.MODEL_QUANT || 'IQ4_XS' }}
         run: |
           $version = if ("${{ github.ref_name }}".StartsWith("v")) { "${{ github.ref_name }}".Substring(1) } else { "0.0.0-ci" }
-          $modelArg = @()
+          $pkgArgs = @{
+            EngineDir     = "build\release"
+            EngineVersion = $version
+            ModelId       = $env:MODEL_ID
+            Quant         = $env:MODEL_QUANT
+            OutDir        = "dist\summarization-engine"
+          }
           if ($env:MODEL_URL -and $env:MODEL_SHA256) {
             New-Item -ItemType Directory -Force -Path models | Out-Null
             curl.exe -fL --retry 3 --retry-delay 5 -o "models\model.gguf" "$env:MODEL_URL"
@@ -78,9 +84,9 @@ jobs:
             if ($actual -ne $env:MODEL_SHA256.ToLowerInvariant()) {
               throw "model.gguf SHA-256 mismatch! expected=$env:MODEL_SHA256 actual=$actual"
             }
-            $modelArg = @("-ModelPath", "models\model.gguf")
+            $pkgArgs["ModelPath"] = "models\model.gguf"
           }
-          .\scripts\package-bundle.ps1 -EngineDir build\release -EngineVersion $version -ModelId $env:MODEL_ID -Quant $env:MODEL_QUANT @modelArg -OutDir dist\summarization-engine
+          .\scripts\package-bundle.ps1 @pkgArgs
           $zipName = "kerkenez-summarization-engine-win-x64.zip"
           $zipPath = "dist\$zipName"
           Compress-Archive -Path dist\summarization-engine\* -DestinationPath $zipPath -CompressionLevel Fastest -Force
