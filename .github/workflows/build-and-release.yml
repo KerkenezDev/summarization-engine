@@ -27,13 +27,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Vulkan SDK
-        uses: humbletim/install-vulkan-sdk@v1.2
+      - name: Install Vulkan SDK
+        shell: pwsh
         env:
-          VULKAN_SDK: "${{ runner.temp }}\\VULKAN_SDK"
-        with:
-          version: "latest"
-          cache: true
+          VULKAN_VERSION: "1.4.313.2"
+        run: |
+          curl.exe -fL --retry 3 --retry-delay 5 -o "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" "https://sdk.lunarg.com/sdk/download/$($env:VULKAN_VERSION)/windows/vulkansdk-windows-X64-$($env:VULKAN_VERSION).exe"
+          if ($LASTEXITCODE -ne 0) { throw "Failed to download Vulkan SDK installer" }
+          & "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" --accept-licenses --default-answer --confirm-command install
+          if ($LASTEXITCODE -ne 0) { throw "Vulkan SDK installer exited with $LASTEXITCODE" }
+          "VULKAN_SDK=C:\VulkanSDK\$($env:VULKAN_VERSION)" | Add-Content -Path $env:GITHUB_ENV
+          "C:\VulkanSDK\$($env:VULKAN_VERSION)\Bin" | Add-Content -Path $env:GITHUB_PATH
+
+      - name: Install Ninja
+        shell: pwsh
+        run: choco install ninja -y --no-progress
 
       - name: Setup MSVC Developer Environment
         uses: ilammy/msvc-dev-cmd@v1
@@ -97,7 +105,7 @@ jobs:
       - name: Install Vulkan & build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake ninja-build build-essential libvulkan-dev glslc spirv-tools
+          sudo apt-get install -y --no-install-recommends cmake ninja-build build-essential libvulkan-dev glslc spirv-headers spirv-tools
 
       - name: Build stripped AVX2 + Vulkan engine
         run: |
