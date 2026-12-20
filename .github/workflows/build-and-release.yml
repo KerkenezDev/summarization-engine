@@ -53,9 +53,9 @@ jobs:
         shell: pwsh
         env:
           MODEL_URL: ${{ inputs.model_url || vars.MODEL_GGUF_URL }}
-          MODEL_SHA256: ${{ inputs.model_sha256 || vars.MODEL_GGUF_SHA256 }}
-          MODEL_ID: ${{ vars.MODEL_ID || 'kerkenez-sum-v1' }}
-          MODEL_QUANT: ${{ vars.MODEL_QUANT || 'Q4_K_M' }}
+          MODEL_SHA256: ${{ inputs.model_sha256 || vars.MODEL_GGUF_SHA256 || 'f17306dc32773c417160c6fce92a1c86a6bff602c800b50798980e6cadc31f41' }}
+          MODEL_ID: ${{ vars.MODEL_ID || 'kerkenez-sum-qwen3-1.7b' }}
+          MODEL_QUANT: ${{ vars.MODEL_QUANT || 'IQ4_XS' }}
         run: |
           $version = if ("${{ github.ref_name }}".StartsWith("v")) { "${{ github.ref_name }}".Substring(1) } else { "0.0.0-ci" }
           $modelArg = @()
@@ -69,13 +69,18 @@ jobs:
             $modelArg = @("-ModelPath", "models\model.gguf")
           }
           .\scripts\package-bundle.ps1 -EngineDir build\release -EngineVersion $version -ModelId $env:MODEL_ID -Quant $env:MODEL_QUANT @modelArg -OutDir dist\summarization-engine
-          Compress-Archive -Path dist\summarization-engine\* -DestinationPath dist\kerkenez-summarization-engine-win-x64.zip -Force
+          $zipName = "kerkenez-summarization-engine-win-x64.zip"
+          $zipPath = "dist\$zipName"
+          Compress-Archive -Path dist\summarization-engine\* -DestinationPath $zipPath -Force
+          $zipHash = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$zipHash  $zipName" | Set-Content -Path "$zipPath.sha256" -Encoding ASCII
 
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64-bundle
           path: |
             dist/kerkenez-summarization-engine-win-x64.zip
+            dist/kerkenez-summarization-engine-win-x64.zip.sha256
             dist/summarization-engine/bundle.json
             dist/summarization-engine/SHA256SUMS.txt
 
@@ -108,14 +113,21 @@ jobs:
           cmake --build build/linux-release --config Release --target llama-server -j$(nproc)
           mkdir -p dist/linux-x64
           cp build/linux-release/bin/llama-server dist/linux-x64/
+          cp LICENSE dist/linux-x64/LICENSE
+          cp NOTICE dist/linux-x64/NOTICE
+          cp LICENSES/Apache-2.0.txt dist/linux-x64/LICENSE-APACHE-2.0.txt
+          cp THIRD_PARTY_NOTICES.md dist/linux-x64/THIRD_PARTY_NOTICES.md
           cp engine/LICENSE dist/linux-x64/LICENSE.llama.cpp
-          sha256sum dist/linux-x64/* > dist/linux-x64/SHA256SUMS.txt
+          (cd dist/linux-x64 && sha256sum * > SHA256SUMS.txt)
           tar -C dist/linux-x64 -czf dist/kerkenez-summarization-engine-linux-x64.tar.gz .
+          (cd dist && sha256sum kerkenez-summarization-engine-linux-x64.tar.gz > kerkenez-summarization-engine-linux-x64.tar.gz.sha256)
 
       - uses: actions/upload-artifact@v4
         with:
           name: linux-x64-bundle
-          path: dist/kerkenez-summarization-engine-linux-x64.tar.gz
+          path: |
+            dist/kerkenez-summarization-engine-linux-x64.tar.gz
+            dist/kerkenez-summarization-engine-linux-x64.tar.gz.sha256
 
   release:
     name: Publish GitHub Release

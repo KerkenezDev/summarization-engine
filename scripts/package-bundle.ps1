@@ -7,9 +7,10 @@
 param(
     [string]$EngineDir = "build/release",
     [string]$ModelPath = "",
-    [string]$ModelId = "kerkenez-sum-v1",
-    [string]$Quant = "Q4_K_M",
+    [string]$ModelId = "kerkenez-sum-qwen3-1.7b",
+    [string]$Quant = "IQ4_XS",
     [string]$EngineVersion = "1.0.0",
+    [int]$DefaultPort = 18787,
     [string]$UpstreamTag = "",
     [string]$OutDir = "dist/summarization-engine"
 )
@@ -30,9 +31,19 @@ New-Item -ItemType Directory -Force -Path $outFull | Out-Null
 Copy-Item $exeSrc -Destination $outFull
 Get-ChildItem $engineFull -Filter "*.dll" -ErrorAction SilentlyContinue | Copy-Item -Destination $outFull
 
-# Copy license & run helper
-$lic = Join-Path $RepoRoot "engine/LICENSE"
-if (Test-Path $lic) { Copy-Item $lic -Destination (Join-Path $outFull "LICENSE.llama.cpp") }
+# Copy legal notices, licenses & run helper
+$legalFiles = @(
+    @{ Src = "LICENSE";                 Dst = "LICENSE" },
+    @{ Src = "NOTICE";                  Dst = "NOTICE" },
+    @{ Src = "LICENSES/Apache-2.0.txt"; Dst = "LICENSE-APACHE-2.0.txt" },
+    @{ Src = "THIRD_PARTY_NOTICES.md";  Dst = "THIRD_PARTY_NOTICES.md" },
+    @{ Src = "engine/LICENSE";          Dst = "LICENSE.llama.cpp" }
+)
+foreach ($lf in $legalFiles) {
+    $srcPath = Join-Path $RepoRoot $lf.Src
+    if (-not (Test-Path $srcPath)) { throw "Required legal file missing: $srcPath" }
+    Copy-Item $srcPath -Destination (Join-Path $outFull $lf.Dst)
+}
 Copy-Item (Join-Path $PSScriptRoot "run-blackbox.ps1") -Destination $outFull
 
 # Read upstream tag if omitted
@@ -73,10 +84,17 @@ $bundle = [ordered]@{
     model_size_mb         = $modelSizeMb
     health_endpoint       = "/health"
     chat_endpoint         = "/v1/chat/completions"
-    default_host          = "127.0.0.1"
-    default_port          = 8080
-    default_args          = @("-m", "{model}", "--host", "{host}", "--port", "{port}", "-ngl", "99", "-c", "8192", "--parallel", "1", "--flash-attn", "on", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--reasoning", "off", "--no-webui", "-lv", "0")
-    cpu_fallback_args     = @("-m", "{model}", "--host", "{host}", "--port", "{port}", "-ngl", "0", "-c", "8192", "--parallel", "1", "--flash-attn", "on", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--reasoning", "off", "--no-webui", "-lv", "0")
+    default_host             = "127.0.0.1"
+    default_port             = $DefaultPort
+    install_dir_localappdata = "Programs\Kerkenez\SummarizationEngine"
+    licenses = [ordered]@{
+        code        = "MIT"
+        runtime     = "MIT"
+        model       = "Apache-2.0"
+        notice_file = "NOTICE"
+    }
+    default_args             = @("-m", "{model}", "--host", "{host}", "--port", "{port}", "-ngl", "99", "-c", "8192", "--parallel", "1", "--flash-attn", "on", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--reasoning", "off", "--no-webui", "-lv", "0")
+    cpu_fallback_args        = @("-m", "{model}", "--host", "{host}", "--port", "{port}", "-ngl", "0", "-c", "8192", "--parallel", "1", "--flash-attn", "on", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--reasoning", "off", "--no-webui", "-lv", "0")
     hardware_requirements = [ordered]@{
         cpu_isa     = "AVX2"
         gpu_api     = "Vulkan 1.2+ (optional; automatic AVX2 CPU fallback)"
@@ -84,6 +102,10 @@ $bundle = [ordered]@{
         min_vram_mb = 1800
     }
     capabilities = @("mail_summary", "news_summary", "news_batch", "ask_more_mail", "ask_more_news")
+    recommended_max_chars = [ordered]@{
+        mail = 12000
+        news = 14000
+    }
     recommended_sampling = [ordered]@{
         mail_summary  = @{ temperature = 0.2; max_tokens = 256 }
         news_summary  = @{ temperature = 0.2; max_tokens = 320 }

@@ -1,16 +1,16 @@
 # Kerkenez Summarization Engine
 
-Drop-in, minimal, pinned local AI inference blackbox (`KerkenezDev/summarization-engine`) bundling a **surgically stripped AVX2 + Vulkan `llama-server.exe`** with a **domain fine-tuned `Qwen3-1.7B` (`IQ4_XS`) model** for **KerkenezMail** and **KerkenezNews** (summarization + grounded "Ask More" Q&A).
+Drop-in, minimal, pinned local AI inference blackbox (`KerkenezDev/summarization-engine`) bundling a **surgically stripped AVX2 + Vulkan `llama-server.exe`** with the **single shipped fine-tuned `Qwen3-1.7B` (`IQ4_XS`) model** for **KerkenezMail** and **KerkenezNews** (summarization + grounded "Ask More" Q&A).
 
-Built to eliminate the regressions and setup friction of chasing rolling `llama.cpp` releases: one ~1.02 GB bundle, one `bundle.json` contract, zero external GPU SDK requirements, automatic AVX2 CPU fallback.
+Built to eliminate the regressions and setup friction of chasing rolling `llama.cpp` releases: one ~1.02 GB bundle installed to `%LOCALAPPDATA%\Programs\Kerkenez\SummarizationEngine`, one `bundle.json` contract (default shared port **`18787`**), zero external GPU SDK requirements, automatic AVX2 CPU fallback.
 
-## Winning Duo
+## Winning Duo (Single Shipped Model)
 
-| Component | Artifact | Size | Notes |
-| :--- | :--- | ---: | :--- |
-| **Engine** | Stripped `ggml-org/llama.cpp` [`b10000`](engine/UPSTREAM_VERSION.txt) | **55.58 MB** | Single static EXE (`-86.1%` source, `-38.6%` dist); AVX2 + delay-loaded Vulkan with `LoadLibraryA` CPU fallback |
-| **Model** | `kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf` | **963.58 MB** | Fine-tuned `Qwen/Qwen3-1.7B` + domain `imatrix` quant (`sha256: f17306dc...31f41`) |
-| **Total Bundle** | `dist/summarization-engine/` | **1,019.16 MB** | Fits well inside GitHub Releases' 2 GiB single-asset cap |
+| Component | Artifact | Size | License | Notes |
+| :--- | :--- | ---: | :--- | :--- |
+| **Engine** | Stripped `ggml-org/llama.cpp` [`b10000`](engine/UPSTREAM_VERSION.txt) | **55.58 MB** | MIT | Single static EXE (`-86.1%` source, `-38.6%` dist); AVX2 + delay-loaded Vulkan with `LoadLibraryA` CPU fallback |
+| **Model** | `kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf` | **963.58 MB** | Apache 2.0 | Fine-tuned `Qwen/Qwen3-1.7B` + domain `imatrix` quant (`sha256: f17306dc...31f41`). Only `IQ4_XS` is shipped. |
+| **Total Bundle** | `dist/summarization-engine/` | **1,019.16 MB** | MIT + Apache 2.0 | Fits well inside GitHub Releases' 2 GiB single-asset cap |
 
 ## Headline Results vs Previous Local Baseline (`Qwen2.5-3B.gguf`)
 
@@ -34,17 +34,23 @@ Full tables and raw JSON artifacts: [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) a
 
 ## Drop-In Blackbox Layout
 
+Installed on demand by KerkenezMail and KerkenezNews to `%LOCALAPPDATA%\Programs\Kerkenez\SummarizationEngine\`:
+
 ```text
-summarization-engine/
-├── llama-server.exe       # Stripped b10000 single-file binary (AVX2 + delay-loaded Vulkan)
-├── model.gguf             # Verified imatrix-quantized Qwen3-1.7B IQ4_XS model
-├── bundle.json            # Launch flags, endpoints, SHA-256 checksums, sampling defaults
-├── run-blackbox.ps1       # One-click launcher (supports -CpuOnly)
-├── LICENSE.llama.cpp      # Upstream MIT license
-└── SHA256SUMS.txt         # Integrity manifest
+SummarizationEngine/
+├── llama-server.exe         # Stripped b10000 single-file binary (AVX2 + delay-loaded Vulkan)
+├── model.gguf               # Verified imatrix-quantized Qwen3-1.7B IQ4_XS model
+├── bundle.json              # Launch flags, port 18787, SHA-256 checksums, licenses, sampling defaults
+├── run-blackbox.ps1         # One-click launcher (supports -CpuOnly)
+├── LICENSE                  # MIT License (original Kerkenez code/scripts/prompts)
+├── NOTICE                   # Apache 2.0 & MIT attribution and modification notice
+├── LICENSE-APACHE-2.0.txt   # Full Apache License 2.0 text (for bundled Qwen3-1.7B derivative)
+├── THIRD_PARTY_NOTICES.md   # Full third-party component & dataset attribution table
+├── LICENSE.llama.cpp        # Upstream llama.cpp MIT license
+└── SHA256SUMS.txt           # Integrity manifest
 ```
 
-See [`docs/INTEGRATION.md`](docs/INTEGRATION.md) for host-app integration (Job Object cleanup, `/health` JSON readiness check, shared port `8080` reuse between Mail and News, optional GBNF grammars).
+See [`docs/INTEGRATION.md`](docs/INTEGRATION.md) for the GitHub Releases updater contract, shared port `18787` reuse, simplified host UI settings, and optional GBNF grammars. See [`docs/RELEASE.md`](docs/RELEASE.md) for publishing releases via GitHub Actions.
 
 ## Repository Structure
 
@@ -55,8 +61,9 @@ See [`docs/INTEGRATION.md`](docs/INTEGRATION.md) for host-app integration (Job O
 - `scripts/` — `build-windows.ps1`, `package-bundle.ps1`, `run-blackbox.ps1`, `benchmark_releases.ps1`
 - `training/` — Reproducible public/synthetic dataset builder, vLLM synthesis, Unsloth QLoRA trainer, and `imatrix` GGUF exporter
 - `eval/` — 220-case EN/TR golden evaluation suite (`golden_eval.jsonl`, `build_golden_eval.py`, `evaluate.py`)
-- `docs/` — Research, benchmarks, integration guide, and raw evaluation JSONs
-- `.github/workflows/build-and-release.yml` — Reproducible Windows + Linux CI builds and GitHub Release packaging (supports optional `model_url` + `model_sha256` inputs)
+- `LICENSES/` — Verbatim third-party license texts (`Apache-2.0.txt`)
+- `docs/` — Research, benchmarks, integration guide, release runbook, and raw evaluation JSONs
+- `.github/workflows/build-and-release.yml` — Reproducible Windows + Linux CI builds and GitHub Release packaging (outputs zip/tarball + `.sha256` sidecars)
 
 Large binaries and generated datasets (`*.gguf`, `models/`, `build/`, `dist/`, `.bench/`, `data/raw/`, `data/generated/`) are excluded via [`.gitignore`](.gitignore).
 
@@ -66,12 +73,13 @@ Large binaries and generated datasets (`*.gguf`, `models/`, `build/`, `dist/`, `
 # 1. Build stripped AVX2 + Vulkan engine (requires MSVC Build Tools + Vulkan SDK 1.4.370.0)
 .\scripts\build-windows.ps1 -OutDir build\release
 
-# 2. Assemble drop-in blackbox bundle with a verified GGUF
+# 2. Assemble drop-in blackbox bundle with the shipped IQ4_XS model
 .\scripts\package-bundle.ps1 `
   -EngineDir build\release `
   -ModelPath models\kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf `
   -ModelId kerkenez-sum-qwen3-1.7b `
   -Quant IQ4_XS `
+  -DefaultPort 18787 `
   -OutDir dist\summarization-engine
 
 # 3. Launch (Vulkan GPU with automatic CPU fallback, or force CPU with -CpuOnly)
@@ -79,8 +87,11 @@ Large binaries and generated datasets (`*.gguf`, `models/`, `build/`, `dist/`, `
 .\dist\summarization-engine\run-blackbox.ps1 -CpuOnly
 ```
 
-## License
+## Licensing & Legal Notices
 
-- Vendored `llama.cpp` runtime: MIT ([`engine/LICENSE`](engine/LICENSE))
-- Base model `Qwen/Qwen3-1.7B` & synthetic teacher `Qwen/Qwen2.5-7B-Instruct-AWQ`: Apache 2.0
-- Training & evaluation data: public open-license + synthetic only (zero private user emails/data)
+This repository uses clear license separation between original code, the inference runtime, and the bundled model weights:
+
+- **Original repository code, scripts, prompts, grammars, tooling & docs:** **MIT License** — Copyright (c) 2026 Ahmet İsmail Eraslan ([`LICENSE`](LICENSE)).
+- **Bundled fine-tuned model (`model.gguf` / `kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf`):** **Apache License 2.0** — derivative of `Qwen/Qwen3-1.7B` (Copyright Qwen Team, Alibaba Cloud / Alibaba Group). Full text in [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) and modification notice in [`NOTICE`](NOTICE).
+- **Vendored `llama.cpp` `b10000` runtime:** **MIT License** ([`engine/LICENSE`](engine/LICENSE)).
+- **Third-party libraries, synthesis teacher & public datasets:** See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Zero private user emails or personal data were used for training or evaluation.

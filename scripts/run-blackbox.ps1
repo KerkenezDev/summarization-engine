@@ -4,7 +4,7 @@
     Launches the Kerkenez Summarization Engine drop-in blackbox bundle using bundle.json.
 .EXAMPLE
     .\run-blackbox.ps1
-    .\run-blackbox.ps1 -BundleDir .\dist\summarization-engine -Port 8080 -CpuOnly
+    .\run-blackbox.ps1 -BundleDir .\dist\summarization-engine -Port 18787 -CpuOnly
 #>
 param(
     [string]$BundleDir = "",

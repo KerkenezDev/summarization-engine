@@ -52,10 +52,9 @@ Domain-calibrated `imatrix` GGUFs exported from merged `ft_qwen3_17b` were evalu
 
 | Artifact | Size | SHA-256 | Composite | Pri Acc / F1 | P1 FP | Sens Ref | Abstain | Avg ms | RAM | Status |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf` | **963.58 MB** | `f17306dc32773c417160c6fce92a1c86a6bff602c800b50798980e6cadc31f41` | **98.75** | **0.983 / 0.980** | **0.000** | **0.00** | **0.944** | 436.9 | **1,197.6 MB** | **Shipped default (`bundle.json`)** |
-| `kerkenez-sum-qwen3-1.7b-Q4_K_M.gguf` | 1,056.11 MB | `7ad9528ff5c203f6e864d3e5c0add5a05f15f414f39a71cd5f985cb911098815` | 97.92 | 0.917 / 0.898 | **0.000** | **0.00** | **0.944** | **431.0** | 1,308.3 MB | Alternate local copy |
+| `kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf` | **963.58 MB** | `f17306dc32773c417160c6fce92a1c86a6bff602c800b50798980e6cadc31f41` | **98.75** | **0.983 / 0.980** | **0.000** | **0.00** | **0.944** | 436.9 | **1,197.6 MB** | **Shipped release model (`bundle.json`)** |
+| `kerkenez-sum-qwen3-1.7b-Q4_K_M.gguf` | 1,056.11 MB | `7ad9528ff5c203f6e864d3e5c0add5a05f15f414f39a71cd5f985cb911098815` | 97.92 | 0.917 / 0.898 | **0.000** | **0.00** | **0.944** | **431.0** | 1,308.3 MB | Not shipped (retained locally for reference) |
 
-> **Notes:**
-> - `IQ4_XS` (4.25 bpw, `imatrix`-calibrated) outperformed both the FP16 merged checkpoint (`98.68`) and `Q4_K_M` (`97.92`) on the 220-case golden evaluation while staying under **1 GB** (`1,019.16 MB` total bundled with the `55.58 MB` engine).
+> **Single-model shipping policy:** Only **`IQ4_XS`** is shipped in `KerkenezDev/summarization-engine` releases — it is smaller (`963.58 MB`), uses less RAM (`1,197.6 MB`), decodes faster on CPU/iGPU, and beats both `Q4_K_M` (`97.92`) and the FP16 merged checkpoint (`98.68`) on the 220-case golden evaluation. `Q4_K_M` is kept locally only for archival comparison.
 > - `Q5_K_M` (`1,199.61 MB`) was generated on Colab (`sha256: c0fcbdb431c84c1f7dbec5a5df03e047f0d86380377e28231bb2359a6ecdb44b` in `models/kerkenez-sum-qwen3-1.7b.manifest.json`), but download stopped at 96% when Colab reclaimed the idle VM; since `IQ4_XS` already exceeds FP16 quality at smaller RAM/VRAM/disk footprint, `Q5_K_M` was omitted.
 > - Raw results: [`docs/results/gguf_qwen3_17b_IQ4_XS_b10000.json`](results/gguf_qwen3_17b_IQ4_XS_b10000.json) and [`docs/results/gguf_qwen3_17b_Q4_K_M_b10000.json`](results/gguf_qwen3_17b_Q4_K_M_b10000.json).

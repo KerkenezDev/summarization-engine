@@ -14,7 +14,14 @@
   "health_endpoint": "/health",
   "chat_endpoint": "/v1/chat/completions",
   "default_host": "127.0.0.1",
-  "default_port": 8080,
+  "default_port": 18787,
+  "install_dir_localappdata": "Programs\\Kerkenez\\SummarizationEngine",
+  "licenses": {
+    "code": "MIT",
+    "runtime": "MIT",
+    "model": "Apache-2.0",
+    "notice_file": "NOTICE"
+  },
   "default_args": [
     "-m",
     "{model}",
@@ -78,6 +85,10 @@
     "ask_more_mail",
     "ask_more_news"
   ],
+  "recommended_max_chars": {
+    "mail": 12000,
+    "news": 14000
+  },
   "recommended_sampling": {
     "mail_summary": {
       "max_tokens": 256,
