@@ -1,0 +1,135 @@
+name: Build & Release Summarization Engine
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      model_url:
+        description: "Optional pinned URL to verified model.gguf to bundle into the release"
+        required: false
+        type: string
+      model_sha256:
+        description: "Expected SHA-256 of model.gguf when model_url is provided"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-x64:
+    name: Windows x64 (AVX2 + Vulkan)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Vulkan SDK
+        uses: humbletim/install-vulkan-sdk@v1.3
+        with:
+          vulkan_version: "1.4.370.0"
+
+      - name: Setup MSVC Developer Environment
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build stripped AVX2 + Vulkan engine
+        shell: pwsh
+        run: |
+          .\scripts\build-windows.ps1 -OutDir build\release
+
+      - name: Verify binary & DLL dependencies
+        shell: pwsh
+        run: |
+          $exe = "build\release\llama-server.exe"
+          if (-not (Test-Path $exe)) { throw "Missing $exe" }
+          $mb = [math]::Round(((Get-Item $exe).Length / 1MB), 2)
+          Write-Host "Built llama-server.exe: $mb MB"
+          dumpbin /dependents $exe
+
+      - name: Package drop-in bundle
+        shell: pwsh
+        env:
+          MODEL_URL: ${{ inputs.model_url || vars.MODEL_GGUF_URL }}
+          MODEL_SHA256: ${{ inputs.model_sha256 || vars.MODEL_GGUF_SHA256 }}
+          MODEL_ID: ${{ vars.MODEL_ID || 'kerkenez-sum-v1' }}
+          MODEL_QUANT: ${{ vars.MODEL_QUANT || 'Q4_K_M' }}
+        run: |
+          $version = if ("${{ github.ref_name }}".StartsWith("v")) { "${{ github.ref_name }}".Substring(1) } else { "0.0.0-ci" }
+          $modelArg = @()
+          if ($env:MODEL_URL -and $env:MODEL_SHA256) {
+            New-Item -ItemType Directory -Force -Path models | Out-Null
+            Invoke-WebRequest -Uri $env:MODEL_URL -OutFile "models\model.gguf"
+            $actual = (Get-FileHash "models\model.gguf" -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $env:MODEL_SHA256.ToLowerInvariant()) {
+              throw "model.gguf SHA-256 mismatch! expected=$env:MODEL_SHA256 actual=$actual"
+            }
+            $modelArg = @("-ModelPath", "models\model.gguf")
+          }
+          .\scripts\package-bundle.ps1 -EngineDir build\release -EngineVersion $version -ModelId $env:MODEL_ID -Quant $env:MODEL_QUANT @modelArg -OutDir dist\summarization-engine
+          Compress-Archive -Path dist\summarization-engine\* -DestinationPath dist\kerkenez-summarization-engine-win-x64.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-bundle
+          path: |
+            dist/kerkenez-summarization-engine-win-x64.zip
+            dist/summarization-engine/bundle.json
+            dist/summarization-engine/SHA256SUMS.txt
+
+  build-linux-x64:
+    name: Linux x64 (AVX2 + Vulkan)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Vulkan & build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build build-essential libvulkan-dev glslc spirv-tools
+
+      - name: Build stripped AVX2 + Vulkan engine
+        run: |
+          cmake -S engine -B build/linux-release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DGGML_NATIVE=OFF \
+            -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_AVX512=OFF \
+            -DGGML_VULKAN=ON \
+            -DGGML_OPENMP=ON \
+            -DGGML_BACKEND_DL=OFF \
+            -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
+            -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_APP=OFF \
+            -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_OPENSSL=OFF \
+            -DLLAMA_TOOLS_INSTALL=OFF -DLLAMA_TESTS_INSTALL=OFF \
+            -DKERKENEZ_BUILD_BENCH=OFF
+          cmake --build build/linux-release --config Release --target llama-server -j$(nproc)
+          mkdir -p dist/linux-x64
+          cp build/linux-release/bin/llama-server dist/linux-x64/
+          cp engine/LICENSE dist/linux-x64/LICENSE.llama.cpp
+          sha256sum dist/linux-x64/* > dist/linux-x64/SHA256SUMS.txt
+          tar -C dist/linux-x64 -czf dist/kerkenez-summarization-engine-linux-x64.tar.gz .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64-bundle
+          path: dist/kerkenez-summarization-engine-linux-x64.tar.gz
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-windows-x64, build-linux-x64]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/windows-x64-bundle/*
+            artifacts/linux-x64-bundle/*

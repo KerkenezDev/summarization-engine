@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "repo": "KerkenezDev/summarization-engine",
+  "engine_version": "1.0.0",
+  "upstream_llama_cpp_tag": "b10000",
+  "binary": "llama-server.exe",
+  "binary_sha256": "ff005297525a8fa88d19f6dd35aebeb4b4f2e884aa2bc28ca778d81b9172182f",
+  "binary_size_mb": 55.58,
+  "model": "model.gguf",
+  "model_id": "kerkenez-sum-qwen3-1.7b",
+  "quant": "IQ4_XS",
+  "model_sha256": "f17306dc32773c417160c6fce92a1c86a6bff602c800b50798980e6cadc31f41",
+  "model_size_mb": 963.58,
+  "health_endpoint": "/health",
+  "chat_endpoint": "/v1/chat/completions",
+  "default_host": "127.0.0.1",
+  "default_port": 8080,
+  "default_args": [
+    "-m",
+    "{model}",
+    "--host",
+    "{host}",
+    "--port",
+    "{port}",
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--reasoning",
+    "off",
+    "--no-webui",
+    "-lv",
+    "0"
+  ],
+  "cpu_fallback_args": [
+    "-m",
+    "{model}",
+    "--host",
+    "{host}",
+    "--port",
+    "{port}",
+    "-ngl",
+    "0",
+    "-c",
+    "8192",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--reasoning",
+    "off",
+    "--no-webui",
+    "-lv",
+    "0"
+  ],
+  "hardware_requirements": {
+    "cpu_isa": "AVX2",
+    "gpu_api": "Vulkan 1.2+ (optional; automatic AVX2 CPU fallback)",
+    "min_ram_mb": 3072,
+    "min_vram_mb": 1800
+  },
+  "capabilities": [
+    "mail_summary",
+    "news_summary",
+    "news_batch",
+    "ask_more_mail",
+    "ask_more_news"
+  ],
+  "recommended_sampling": {
+    "mail_summary": {
+      "max_tokens": 256,
+      "temperature": 0.2
+    },
+    "news_summary": {
+      "max_tokens": 320,
+      "temperature": 0.2
+    },
+    "news_batch": {
+      "max_tokens": 768,
+      "temperature": 0.2
+    },
+    "ask_more": {
+      "max_tokens": 1024,
+      "temperature": 0.0
+    }
+  }
+}

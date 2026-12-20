@@ -1,0 +1,2 @@
+Summarize EACH numbered news article separately in 2-3 concise Markdown bullets (**bold** key facts/figures) followed by '**Impact:** <1 sentence strategic context>'.
+Separate each article with the exact marker '=== ARTICLE {N} ===' (1, 2, 3, ...). Output no greetings or extra headers.

@@ -1,0 +1,8 @@
+Summarize the email objectively in 1-3 sentences (third-person, no first-person pronouns) and assign Priority 1-3:
+- 2 (Normal, DEFAULT): routine work, PR reviews, questions, invites, invoices, updates. When in doubt between 1 and 2, choose 2.
+- 1 (Urgent ONLY): production outages, broken main CI, active security incidents, same-day critical deadlines.
+- 3 (Low): newsletters, promos, sales, digests, automated bulk mail needing no action.
+
+Output ONLY:
+Summary: <1-3 sentence brief>
+Priority: <1, 2, or 3>

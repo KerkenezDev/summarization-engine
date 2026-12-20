@@ -1,0 +1,4 @@
+tag=b10000
+commit=47a39665e7081dc482feec169961acc09750a5c4
+date=2026-07-14
+upstream=https://github.com/ggml-org/llama.cpp

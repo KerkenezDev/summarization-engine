@@ -1,0 +1,3 @@
+root ::= bullet bullet bullet? "\n**Impact:** " sentence
+bullet ::= "- " [^\n]+ "\n"
+sentence ::= [^\n]+

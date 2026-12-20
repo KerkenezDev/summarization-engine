@@ -1,0 +1,7 @@
+Summarize the news article directly in 2-3 concise Markdown bullets (**bold** key facts/figures), followed by 1 sentence starting with '**Impact:** '.
+Do NOT output 'Summary:', greetings, headers, or priority ranks. Start directly with '- '.
+
+- <Takeaway 1>
+- <Takeaway 2>
+
+**Impact:** <Strategic context>

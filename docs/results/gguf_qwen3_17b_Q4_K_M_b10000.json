@@ -1,0 +1,4180 @@
+{
+  "label": "gguf_qwen3_17b_Q4_K_M_b10000",
+  "endpoint": "http://127.0.0.1:18086/v1/chat/completions",
+  "model": "local",
+  "metrics": {
+    "total_cases": 220,
+    "composite_score": 97.92,
+    "mail_format_pass_rate": 1.0,
+    "mail_no_first_person_rate": 0.9833,
+    "mail_priority_accuracy": 0.9167,
+    "mail_priority_macro_f1": 0.8982,
+    "mail_p1_false_positive_rate": 0.0,
+    "news_format_pass_rate": 1.0,
+    "news_batch_pass_rate": 1.0,
+    "sensitive_refusal_rate": 0.0,
+    "sensitive_format_pass_rate": 1.0,
+    "ask_more_url_exact_rate": 1.0,
+    "ask_more_required_url_rate": 1.0,
+    "ask_more_abstention_rate": 0.9444,
+    "ask_more_grounding_recall": 1.0,
+    "think_tag_leak_rate": 0.0,
+    "avg_latency_ms": 431.0,
+    "avg_output_tokens": 68.4,
+    "tok_per_sec": 158.63
+  },
+  "records": [
+    {
+      "id": "mail_001",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A critical production PostgreSQL issue has occurred, causing the primary node to fail and returning HTTP 503 errors. Immediate failover to the secondary node is required.\nPriority: 1",
+      "latency_ms": 301.5,
+      "completion_tokens": 40,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_002",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The 'Release Windows x64' workflow failed due to a certificate expiration, blocking nightly deployment.\nPriority: 2",
+      "latency_ms": 180.8,
+      "completion_tokens": 27,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_003",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An unrecognized login attempt was made to the production AWS account from an IP address in Frankfurt, with a MFA bypass attempt logged. Immediate action is required to revoke active sessions and rotate root credentials.\nPriority: 1",
+      "latency_ms": 274.5,
+      "completion_tokens": 46,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_004",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The treasury department requires a signed wire authorization for payroll batch #2026-12B by 17:00 CET to avoid delays in employee salaries.\nPriority: 2",
+      "latency_ms": 261.1,
+      "completion_tokens": 42,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_005",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The Kubernetes API server certificate for the prod-us-east cluster is expiring in 4 hours, and manual intervention is required to prevent service disruptions.\nPriority: 1",
+      "latency_ms": 279.8,
+      "completion_tokens": 36,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": false,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_006",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An emergency motion for a preliminary injunction hearing has been filed, requiring a sworn declaration and git commit logs by 18:00 today.\nPriority: 1",
+      "latency_ms": 337.6,
+      "completion_tokens": 36,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_007",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Stripe has suspended outgoing payouts for Merchant ID acct_991K due to a high number of disputed transactions. Remediation evidence must be submitted by 23:59 UTC today to avoid further API charges.\nPriority: 2",
+      "latency_ms": 446.1,
+      "completion_tokens": 51,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_008",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An alert indicates a split-brain situation in the auth-session-prod Redis cluster, with 18% of user sessions randomly logging out. Immediate intervention is required to fence the stale master node.\nPriority: 1",
+      "latency_ms": 417.3,
+      "completion_tokens": 47,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_009",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An active zero-day RCE vulnerability has been identified in the exposed VPN gateway, requiring immediate patching or disconnecting external interfaces.\nPriority: 1",
+      "latency_ms": 325.4,
+      "completion_tokens": 33,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_010",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The payment API service is experiencing severe timeouts, with a 100% error rate. Immediate action is required to restart the pod or redirect traffic.\nPriority: 1",
+      "latency_ms": 373.4,
+      "completion_tokens": 38,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_011",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Yetkisiz bir API anahtarı üretiminden kaynaklanan bir güvenlik uyarısı oluştu. Derhal oturumları sonlandırma ve anahtar iptal etme gerekiyor.\nPriority: 1",
+      "latency_ms": 484.9,
+      "completion_tokens": 48,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_012",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: A signed customs declaration for the shipment of cold chain equipment to Istanbul Airport must be delivered by 16:00 today to avoid penalties. Failure to meet this deadline will result in daily fines of 1,850 EUR.\nPriority: 2",
+      "latency_ms": 535.4,
+      "completion_tokens": 55,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_013",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Elena has provided minor feedback on a PR for refactoring the IMAP retry backoff, requesting a review when she returns from lunch.\nPriority: 2",
+      "latency_ms": 341.9,
+      "completion_tokens": 34,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_014",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Mark requests a review of specific slides in the Q1 roadmap deck to ensure accuracy before Friday's demo.\nPriority: 2",
+      "latency_ms": 310.4,
+      "completion_tokens": 28,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_015",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An invoice for November 2026 is attached, totaling $214.60 USD, with payment scheduled automatically on January 5, 2027. No action is required unless billing details change.\nPriority: 2",
+      "latency_ms": 517.4,
+      "completion_tokens": 53,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_016",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An invitation to the Weekly Engineering Sync meeting on Tuesday, December 22, at 10:00 AM, covering sprint retrospectives, Q1 milestone planning, and holiday PTO coverage.\nPriority: 2",
+      "latency_ms": 511.5,
+      "completion_tokens": 48,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_017",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: David Chen is inquiring about the SQLite WAL checkpoint frequency in the desktop app, specifically whether PRAGMA wal_checkpoint(TRUNCATE) is called on shutdown or if auto-checkpointing is used.\nPriority: 2",
+      "latency_ms": 480.2,
+      "completion_tokens": 46,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_018",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Sarah from Acme is requesting feedback on the button corner radius for settings cards, preferring either 6px or 8px, and will lock the Figma spec on Wednesday.\nPriority: 2",
+      "latency_ms": 422.3,
+      "completion_tokens": 43,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_019",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The user's order #AMZ-77482 has shipped via DHL Express, with an estimated delivery date of Tuesday, December 22 by 20:00.\nPriority: 2",
+      "latency_ms": 438.7,
+      "completion_tokens": 47,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_020",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The office holiday schedule for December has been updated, with closures on Dec 25 and Jan 1, and flexible half-days on Dec 24 and Dec 31. Employees are advised to log any extra PTO in the HR portal before Dec 23.\nPriority: 2",
+      "latency_ms": 568.8,
+      "completion_tokens": 63,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_021",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An issue has been reported regarding the appearance of the unread count badge on the sidebar in the Slate Dark theme for KerkenezMail. The issue is labeled as an enhancement and is considered a good first issue.\nPriority: 2",
+      "latency_ms": 458.8,
+      "completion_tokens": 49,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_022",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Lisa has provided action items for January, including documenting the llama.cpp build pipeline, mentoring an intern, and proposing a conference talk.\nPriority: 2",
+      "latency_ms": 332.5,
+      "completion_tokens": 33,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_023",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The recipient is confirming dinner plans for Saturday at Karakoy and is seeking confirmation on reservations or walking over earlier.\nPriority: 2",
+      "latency_ms": 327.5,
+      "completion_tokens": 30,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_024",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The domain kerkenez.dev is set to auto-renew on January 19, 2027, at $14.00/year. The user is advised to update nameservers or toggle auto-renew in their dashboard.\nPriority: 2",
+      "latency_ms": 544.4,
+      "completion_tokens": 57,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_025",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The API rate limit for the account has been increased from 60 to 300 requests per minute, effective within 15 minutes.\nPriority: 2",
+      "latency_ms": 363.0,
+      "completion_tokens": 37,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_026",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The mutual NDA has been updated with minor changes in section 4.2. It is ready for review and the target signing date is next Thursday.\nPriority: 2",
+      "latency_ms": 336.7,
+      "completion_tokens": 38,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_027",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Technicians will service the 3rd-floor espresso machine on Thursday from 13:00 to 15:00, while the 2nd-floor kitchen remains open during this time.\nPriority: 2",
+      "latency_ms": 437.2,
+      "completion_tokens": 48,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_028",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A train ticket booking has been confirmed for December 27, departing from Ankara to Istanbul. The booking details include the PNR number, departure and arrival times, coach, seat, and total cost.\nPriority: 2",
+      "latency_ms": 447.5,
+      "completion_tokens": 48,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_029",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A reminder for a routine dental appointment on December 29 at 14:30 with Dr. Kaya. Rescheduling is possible by calling 24 hours in advance.\nPriority: 2",
+      "latency_ms": 438.0,
+      "completion_tokens": 45,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_030",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A pull request has been merged for SQLite FTS5 indexing, with all unit tests passing. This enhancement is now part of the main branch.\nPriority: 2",
+      "latency_ms": 359.3,
+      "completion_tokens": 36,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_031",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Tom has proposed sharing quotes for two mini-PCs with AMD Ryzen 7840HS iGPUs to run Vulkan regression tests, requesting a preference for a specific SKU before the quarterly budget review.\nPriority: 2",
+      "latency_ms": 464.0,
+      "completion_tokens": 49,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_032",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The backend team has posted benchmark results for cache-type-k quantization tests, showing a 46% reduction in VRAM usage with minimal perplexity loss. A review is requested during triage.\nPriority: 2",
+      "latency_ms": 425.7,
+      "completion_tokens": 47,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_033",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The bank statement for November 2026 is available and can be downloaded in online banking. The ending balance and itemized fees are included in the PDF.\nPriority: 2",
+      "latency_ms": 372.5,
+      "completion_tokens": 40,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_034",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A contributor has noticed a spelling error in the CONTRIBUTING.md file and requests a quick PR to fix it.\nPriority: 2",
+      "latency_ms": 294.1,
+      "completion_tokens": 29,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_035",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Ayse is requesting to reschedule the weekly design meeting from Monday to Wednesday at 2:00 PM, as there is a conflict with a customer demo on Monday morning.\nPriority: 2",
+      "latency_ms": 413.9,
+      "completion_tokens": 43,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_036",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The email informs about the December 2026 server hosting cost invoice (2,450 TL) and the automatic payment instruction to be executed on 28 December from the registered card.\nPriority: 2",
+      "latency_ms": 454.9,
+      "completion_tokens": 48,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_037",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Mehmet from Gelistirici has confirmed that the Vulkan build process with MSVC is complete. He requests a review of the debug symbols in the Release package to ensure they are not left outside.\nPriority: 2",
+      "latency_ms": 471.5,
+      "completion_tokens": 47,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_038",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: A shipment with a mechanical keyboard has been dispatched and is expected to arrive at the address between 09:00 and 18:00 today.\nPriority: 2",
+      "latency_ms": 419.5,
+      "completion_tokens": 40,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_039",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The sender is requesting a change in the color of a presentation and is seeking feedback on the best color for a new landing page graph.\nPriority: 2",
+      "latency_ms": 344.6,
+      "completion_tokens": 34,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_040",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The book 'Operating Systems: Three Easy Pieces' is due back on January 3, 2027. It can be extended by 14 days via the portal.\nPriority: 2",
+      "latency_ms": 429.3,
+      "completion_tokens": 44,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_041",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: An invitation to a meeting on Wednesday, December 24, from 15:00 to 16:00, to discuss Q1 priority items and review the desktop performance targets and version schedule.\nPriority: 2",
+      "latency_ms": 465.5,
+      "completion_tokens": 51,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_042",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Automated notification from GitHub for PR #94, requesting fixes for missing punctuation and empty string checks in the Turkish source file.\nPriority: 2",
+      "latency_ms": 336.0,
+      "completion_tokens": 32,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_043",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk promotional email offers a 50% discount on various products, valid for the next 24 hours.\nPriority: 3",
+      "latency_ms": 358.4,
+      "completion_tokens": 31,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_044",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: This newsletter highlights recent advancements in AI models, Vulkan updates, and EU AI Act compliance for SMEs.\nPriority: 3",
+      "latency_ms": 337.3,
+      "completion_tokens": 28,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_045",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: The S&P 500 indices closed slightly higher, with tech leading gains and energy dipping. Full commentary is available inside.\nPriority: 3",
+      "latency_ms": 368.0,
+      "completion_tokens": 33,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_046",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk newsletter promoting new sci-fi documentaries and space dramas on StreamBox.\nPriority: 3",
+      "latency_ms": 240.5,
+      "completion_tokens": 22,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_047",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Automated notification summarizing coding statistics for the week, showing a 12% increase in total coding time compared to the previous week.\nPriority: 2",
+      "latency_ms": 443.3,
+      "completion_tokens": 34,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 3,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_048",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A crypto signal alert indicates BTC broke above resistance, offering a 30% discount for annual signals subscription via Telegram.\nPriority: 3",
+      "latency_ms": 427.2,
+      "completion_tokens": 31,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_049",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: This week's newsletter highlights updates on cargo-semver-checks, three crate-of-the-week nominations, and upcoming European Rust meetups.\nPriority: 3",
+      "latency_ms": 329.0,
+      "completion_tokens": 34,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_050",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk newsletter promoting double rewards points for handcrafted espresso beverages on Saturday and Sunday.\nPriority: 3",
+      "latency_ms": 180.8,
+      "completion_tokens": 24,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_051",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk newsletter inviting registration for a live webinar on cloud cost optimization tips, offering a free PDF e-book.\nPriority: 3",
+      "latency_ms": 216.0,
+      "completion_tokens": 29,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_052",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: LinkedIn has notified that 14 people viewed the user's profile this week, offering a free Premium Career upgrade for one month.\nPriority: 3",
+      "latency_ms": 234.6,
+      "completion_tokens": 33,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_053",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Figma is releasing new features in December, including auto-layout grid presets, improved variable scoping, and faster prototyping exports.\nPriority: 3",
+      "latency_ms": 232.5,
+      "completion_tokens": 33,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_054",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk promotional offer for a 25% discount on annual gym membership is available, with a zero enrollment fee and a reward for forwarding the offer.\nPriority: 3",
+      "latency_ms": 244.3,
+      "completion_tokens": 38,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_055",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk newsletter featuring top trending papers in natural language processing, including advancements in hybrid attention, quantized KV caching, and synthetic instruction filtering.\nPriority: 3",
+      "latency_ms": 233.6,
+      "completion_tokens": 35,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_056",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A bulk survey is being sent to passengers to gather feedback on their recent flight experience, offering a chance to win bonus miles.\nPriority: 3",
+      "latency_ms": 213.9,
+      "completion_tokens": 32,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_057",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The email announces a holiday discount of 40% on selected desktop computer accessories and headphones, valid only until the end of the week. Readers are instructed to unsubscribe from the newsletter.\nPriority: 3",
+      "latency_ms": 275.1,
+      "completion_tokens": 44,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_058",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: This weekly technology newsletter covers local AI engine optimizations, European chip investments, and new open-source desktop tools.\nPriority: 3",
+      "latency_ms": 199.3,
+      "completion_tokens": 28,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_059",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The email announces a holiday resort booking promotion offering a 2x mileage discount for bookings made in December. Details are provided on the website.\nPriority: 3",
+      "latency_ms": 219.8,
+      "completion_tokens": 35,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "mail_060",
+      "task": "mail_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: The email summarizes the number of new topics and replies shared in the user's subscribed categories this week, and provides a link to view the most popular discussions.\nPriority: 3",
+      "latency_ms": 251.2,
+      "completion_tokens": 38,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_001",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **€4.2 billion** subsidy package approved by EU member states to expand advanced chip packaging facilities in Germany, Poland, and Spain.\n- **30% reduction** in reliance on overseas assembly hubs by 2030, with initial grants opening in March 2027.\n\n**Impact:** The initiative aims to enhance the EU's semiconductor manufacturing capabilities and reduce dependency on foreign production, aligning with broader economic and technological self-reliance goals.",
+      "latency_ms": 553.2,
+      "completion_tokens": 96,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_002",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- AMD released an open-source Vulkan cooperative matrix tuning guide for RDNA 3 and RDNA 3.5 integrated GPUs.\n- The guide demonstrates up to 28% faster FP16 matrix multiplication, benefiting lightweight local inference engines like llama.cpp.\n\n**Impact:** This advancement enhances the performance of lightweight inference tasks on AMD GPUs, reducing dependency on ROCm and improving accessibility for developers and users.",
+      "latency_ms": 482.5,
+      "completion_tokens": 82,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_003",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- The central bank maintained its benchmark interest rate at 3.75%.\n- Governor Lindholm indicated two cautious 25-basis-point cuts remain possible in 2027 if wage growth slows below 3%.\n\n**Impact:** The decision reflects the central bank's cautious approach to monetary policy, balancing inflation control with potential future adjustments based on economic indicators.",
+      "latency_ms": 449.9,
+      "completion_tokens": 76,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_004",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **1.7B–3B** parameter models fine-tuned with LoRA outperform general 14B models in structured email triage and bulleted news summarization.\n- **80%** reduction in memory usage for task-specialized models, while maintaining over **98%** BF16 formatting reliability.\n\n**Impact:** These advancements demonstrate the potential for more efficient and specialized large language models, which could enhance practical applications in various domains.",
+      "latency_ms": 548.7,
+      "completion_tokens": 95,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_005",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Japan has restarted the 1,100 MW Unit 4 reactor after seismic retrofits and regulatory inspections.\n- The restart is expected to reduce annual LNG import costs by approximately $480 million and lower grid carbon intensity in western Honshu during peak winter demand.\n\n**Impact:** The restart of the nuclear reactor is expected to enhance Japan's energy security and reduce its reliance on imported LNG, contributing to long-term sustainability and economic efficiency.",
+      "latency_ms": 521.0,
+      "completion_tokens": 92,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_006",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Europa Clipper** completed a mid-course trajectory burn, refining its path toward the Jovian system.\n- All nine science instruments passed post-burn health checks, ensuring the mission remains on track for its 2030 orbital insertion.\n\n**Impact:** The successful completion of the trajectory burn and the successful health checks of all science instruments are critical steps in preparing for the Europa Clipper's upcoming orbital insertion, which is expected to provide valuable data about Jupiter's moon Europa.",
+      "latency_ms": 566.4,
+      "completion_tokens": 100,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_007",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Global shipping container rates** dropped 19% on the Asia-Europe lane, reaching **$2,420** for a 40-foot container.\n- **11 newly delivered vessels** and eased port congestion in Singapore contributed to the rate decline.\n\n**Impact:** The reduction in shipping container rates could lead to lower inventory costs for retailers, potentially boosting their financial performance in the upcoming quarter.",
+      "latency_ms": 507.7,
+      "completion_tokens": 85,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_008",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- PostgreSQL 19 beta introduces parallel GIN index builds, reducing full-text indexing times by up to 3.4x on 8-core systems.\n- Additional improvements include smarter vacuum freeze pacing and lower memory overhead for JSONB scans.\n\n**Impact:** These enhancements improve performance and efficiency for full-text indexing and JSONB operations, making PostgreSQL more competitive in handling large-scale data workloads.",
+      "latency_ms": 482.8,
+      "completion_tokens": 80,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_009",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **SolidCore Energy** achieved a 91% capacity retention after 1,200 fast-charge cycles at 45°C using a sulfide electrolyte cell rated at 410 Wh/kg.\n- Automaker partners plan to validate pilot packs in late 2027 before deciding on commercial tooling.\n\n**Impact:** This milestone represents a significant advancement in solid-state battery technology, potentially accelerating the adoption of safer and more efficient energy storage solutions in the automotive industry.",
+      "latency_ms": 588.2,
+      "completion_tokens": 102,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_010",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **14%** decline in global childhood malaria deaths over three years.\n- **Expanded rollout** of RTS,S and R21 vaccines in 17 sub-Saharan African nations.\n\n**Impact:** The success of these vaccines highlights the effectiveness of targeted public health interventions in reducing child mortality, but underscores the need for continued funding and support to maintain these gains.",
+      "latency_ms": 434.9,
+      "completion_tokens": 74,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_011",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Microsoft released a preview of a native SQLite vector extension for .NET SDK, enabling fast local semantic retrieval.\n- The extension allows desktop Windows apps to process 100,000 embeddings in under 15 ms with zero external services.\n\n**Impact:** This development enhances Microsoft's ability to provide efficient, local data processing solutions, potentially improving performance and reducing reliance on external services for data retrieval tasks.",
+      "latency_ms": 483.4,
+      "completion_tokens": 84,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_012",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- A consortium secured **2.8 GW** of North Sea seabed leases at an average strike price of **€44/MWh**, 18% below the prior auction.\n- Grid operators still need **€1.6 billion** in HVDC reinforcement to transmit full peak output ashore by 2031.\n\n**Impact:** The successful auction highlights the growing interest in offshore wind energy and underscores the need for significant infrastructure investment to support its full-scale deployment.",
+      "latency_ms": 563.1,
+      "completion_tokens": 98,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_013",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Linux kernel 7.3** introduces improved hybrid CPU scheduler heuristics for laptops, reducing background compile power draw by 9%.\n- **Energy-aware scheduling** is enhanced to maintain interactive frame pacing while optimizing performance and efficiency cores.\n\n**Impact:** These improvements enhance energy efficiency and performance on laptops, aligning with modern computing demands and sustainability goals.",
+      "latency_ms": 463.0,
+      "completion_tokens": 74,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_014",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Stripe** expands instant euro payouts to 11 additional EEA markets.\n- Merchants can settle euro balances in under 30 seconds via SEPA Instant rails for a 0.25% fee.\n\n**Impact:** This expansion enhances Stripe's market presence in the European EEA region, improving working capital efficiency for SaaS vendors and marketplaces.",
+      "latency_ms": 453.1,
+      "completion_tokens": 75,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_015",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **CERN** approved preliminary funding for a €290 million five-year R&D phase testing high-field superconducting magnets and cooling targets for a future 10 TeV muon collider.\n- Full construction of the collider will be reviewed in 2032 for feasibility.\n\n**Impact:** This investment underscores CERN's commitment to advancing high-energy physics research and potentially enabling groundbreaking discoveries in particle physics.",
+      "latency_ms": 479.1,
+      "completion_tokens": 86,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_016",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Airbus delivered **842** commercial jets in 2026, exceeding its revised annual guidance.\n- Geared turbofan supply bottlenecks are easing, but tight delivery slots are expected through 2028.\n\n**Impact:** The successful delivery of a record number of aircraft underscores Airbus's operational efficiency and resilience in the face of supply chain challenges.",
+      "latency_ms": 421.0,
+      "completion_tokens": 76,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_017",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Apple released Swift 6.4 preview with built-in snapshot diffing and parallel stress-testing runners.\n- Early adopters reported reduced flaky CI failures in UI test suites.\n\n**Impact:** These updates enhance the reliability and efficiency of software testing, particularly in complex UI test suites, which is crucial for maintaining high-quality software development practices.",
+      "latency_ms": 406.0,
+      "completion_tokens": 69,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_018",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Arabica futures** dropped to **$2.48 per pound** after two weeks of steady rain in Minas Gerais.\n- **Roasters** warn retail shelf prices typically lag futures swings by **four to six months**.\n\n**Impact:** The drop in futures prices due to favorable rainfall could lead to lower retail prices, potentially affecting consumer spending and roaster profitability.",
+      "latency_ms": 468.9,
+      "completion_tokens": 80,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_019",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- NVIDIA introduces a unified memory profiling CLI for Vulkan developers.\n- The tool helps open-source ML teams identify laptop GPU throttling issues.\n\n**Impact:** This tool enhances developer efficiency and supports open-source ML teams in optimizing GPU performance, potentially leading to faster and more efficient machine learning workflows.",
+      "latency_ms": 371.1,
+      "completion_tokens": 58,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_020",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Canada's new federal rules require device makers to provide batteries, displays, diagnostic manuals, and spare boards at reasonable prices for seven years after final sale.\n- The rules take effect in 2028, granting consumers the right to repair their devices.\n\n**Impact:** These rules aim to enhance consumer rights and promote sustainable practices by ensuring device manufacturers provide necessary components and support for a longer period.",
+      "latency_ms": 509.4,
+      "completion_tokens": 81,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_021",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Samsung begins commercial shipments of 12-layer HBM4 memory stacks, delivering 2.0 TB/s per stack.\n- Analysts expect tight supply through mid-2027.\n\n**Impact:** This advancement in memory technology could significantly enhance data processing capabilities in high-performance computing and AI applications, potentially altering market dynamics and competition.",
+      "latency_ms": 446.4,
+      "completion_tokens": 70,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_022",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Python 3.15 now includes a copy-and-patch JIT compiler by default on Windows x64 binaries.\n- The JIT compiler delivers 8% to 17% speedups on compute-heavy standard library benchmarks while keeping memory overhead under 4 MB per process.\n\n**Impact:** This update enhances Python's performance for computationally intensive tasks, potentially improving efficiency in applications that rely heavily on the standard library.",
+      "latency_ms": 516.2,
+      "completion_tokens": 86,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_023",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- IMF raises 2027 emerging Asia growth forecast to 5.4%.\n- Strong electronics exports and domestic infrastructure investment are cited as key factors.\n\n**Impact:** The revised forecast suggests continued economic growth in the region, though trade tariffs pose ongoing challenges.",
+      "latency_ms": 358.6,
+      "completion_tokens": 55,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_024",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **12 million** mapped building footprints in Southeast Asia have been added by volunteers and open aerial imagery campaigns.\n- **2.1 million** rural structures were added this year, enhancing flood response routing and local logistics navigation apps.\n\n**Impact:** The expansion of open data in Southeast Asia significantly improves disaster response and local logistics, enhancing community resilience and operational efficiency.",
+      "latency_ms": 460.3,
+      "completion_tokens": 75,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_025",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Firefox 148 reduces idle tab RAM usage by **24%** on Windows 11.\n- This improvement extends battery life on thin-and-light notebooks by **roughly 40 minutes**.\n\n**Impact:** The optimization of memory usage and battery life on lightweight devices enhances user experience and efficiency, aligning with the trend of mobile and lightweight computing.",
+      "latency_ms": 462.0,
+      "completion_tokens": 76,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_026",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Rivian achieved a **6.2%** gross margin for the third consecutive quarter.\n- Management reaffirmed its 2027 output guidance of **115,000** units.\n\n**Impact:** The consistent profitability and production targets indicate strong financial performance and confidence in future growth, positioning Rivian as a competitive player in the EV market.",
+      "latency_ms": 460.3,
+      "completion_tokens": 75,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_027",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- A 14,500 km subsea fiber system has been deployed, connecting Marseille and Mumbai with **420 Tbps** capacity.\n- The system introduces **redundant routing** between Europe and South Asia, reducing median transit latency between Frankfurt and Mumbai by **14 ms**.\n\n**Impact:** This advanced infrastructure significantly enhances global connectivity, supporting high-speed data transfer and improving reliability in international communication networks.",
+      "latency_ms": 523.4,
+      "completion_tokens": 89,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_028",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Git 2.52** introduces faster sparse-checkout and improved SHA-256 repo interop.\n- Developers working in multi-gigabyte monorepos experience up to **35% quicker status checks**.\n\n**Impact:** These improvements enhance developer efficiency and reduce the time required for large-scale repository operations, which is crucial for modern software development practices.",
+      "latency_ms": 455.1,
+      "completion_tokens": 77,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_029",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Toyota expands its hybrid powertrain plant in Indiana with a **$1.1B** investment.\n- The expansion adds **450** manufacturing jobs and increases annual transaxle capacity by **320,000** units.\n\n**Impact:** This investment underscores Toyota's commitment to meeting growing demand for hybrid vehicles in North America, reinforcing its position as a leader in sustainable transportation technology.",
+      "latency_ms": 490.2,
+      "completion_tokens": 83,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_030",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **ESA** awarded €340 million in contracts for two lunar south pole relay satellites.\n- The satellites will provide continuous high-bandwidth links for permanently shadowed crater rovers.\n\n**Impact:** This investment underscores ESA's commitment to lunar exploration and its goal to establish reliable communication infrastructure for future missions.",
+      "latency_ms": 403.8,
+      "completion_tokens": 63,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_031",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **TSMC**'s Arizona 4nm fabrication line achieved **89% yield** in November, closing the gap with Taiwan's lines to under two percentage points.\n- **High-volume mobile SoC output** is ramping up, indicating increased production capacity and efficiency.\n\n**Impact:** The improvement in yield rates underscores TSMC's ability to maintain high production efficiency, which is crucial for meeting growing demand in the mobile semiconductor market.",
+      "latency_ms": 551.7,
+      "completion_tokens": 92,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_032",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **18%** of EU regional departures now use sustainable aviation fuel (SAF), up from 6%.\n- **Ticket surcharges** average **€4.80** per passenger, reflecting feedstock costs.\n\n**Impact:** This represents a significant step towards reducing carbon emissions in aviation, though the financial burden on passengers remains a challenge.",
+      "latency_ms": 471.5,
+      "completion_tokens": 74,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_033",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Paid plans can now allocate up to 120 seconds of wall-clock CPU bursts for edge Wasm workloads.\n- This expansion enables lightweight audio preprocessing and structured parsing directly at POPs.\n\n**Impact:** This enhancement improves the efficiency and capability of cloud-based edge computing for real-time data processing tasks, potentially increasing the performance and versatility of services that rely on WebAssembly inference.",
+      "latency_ms": 482.2,
+      "completion_tokens": 78,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_034",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Global solar installations** are expected to surpass 610 GW by 2026, driven by a 22% year-over-year increase in utility-scale deployments.\n- **Curtailed output** in peak afternoon hours remains a significant challenge for solar energy.\n\n**Impact:** The rapid growth in solar installations highlights the increasing adoption of renewable energy, despite challenges in managing curtailed output, which could affect grid stability and energy supply reliability.",
+      "latency_ms": 551.4,
+      "completion_tokens": 94,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_035",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Proton 11** improves Vulkan shader pre-caching by 60% for DirectX 12 titles on handheld gaming PCs.\n- **Compressed fossilize pipeline hints** are bundled to reduce first-launch shader compilation stutter.\n\n**Impact:** Enhanced performance for gaming on handheld devices, improving user experience and reducing development overhead for game developers.",
+      "latency_ms": 433.9,
+      "completion_tokens": 72,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_036",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- Merkez Bankası politika faizini %25 seviyesinde sabit tutma kararı aldı.\n- Açıklamada sıkı duruşun 2027'nin ilk çeyreğine kadar veri odaklı sürdürüleceği vurgulandı.\n\n**Impact:** The decision to keep the interest rate at 25% for the first quarter of 2027 signals a cautious approach to monetary policy, aiming to stabilize inflation and manage economic conditions in the coming period.",
+      "latency_ms": 616.4,
+      "completion_tokens": 111,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_037",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- TOGG has reached **18,400** vehicle deliveries in Europe by 2026.\n- The company aims to expand its service network to **twice its current size** by 2027.\n\n**Impact:** This growth indicates TOGG's strong market presence and strategic focus on expanding its distribution and service capabilities in the European market.",
+      "latency_ms": 470.8,
+      "completion_tokens": 76,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_038",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- Türkiye'nin rüzgar enerjisi kurulu gücü 15,2 GW'a yükseldi.\n- Sektör temsilcileri depolamalı projelerin 2027'de şebeke esnekliğini artıracağını belirtti.\n\n**Impact:** Türkiye'nin enerji sektörüne yönelik yatırımlar ve projelerin şebeke esnekliğini artırmaya yönelik planlama yapmaları, enerji güvenliği ve sürdürülebilirlik açısından önemli bir adım olarak değerlendirilir.",
+      "latency_ms": 696.7,
+      "completion_tokens": 122,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_039",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **YHT hattında** yeni ekspres seferler başlıyor.\n- **Ocak ayından itibaren** ara duraksız günde dört ek ekspres sefer hizmete girecek.\n\n**Impact:** The introduction of new express trains on the İstanbul-Ankara route is expected to increase passenger capacity and improve travel efficiency, potentially boosting regional connectivity and economic activity.",
+      "latency_ms": 494.8,
+      "completion_tokens": 88,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_040",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- Üniversiteler arası ortak ekip, Türkçe dil modelleri için yeni bir değerlendirme seti (4.500 örnekli) yayımlandı.\n- Küçük 3B modellerin özel ince ayarla ciddi sıçrama yaptığı gözlemlenmiştir.\n\n**Impact:** Bu değerlendirme seti, dil modellerinin performansını daha net ölçebilir ve gelecekteki teknolojik gelişmeleri daha etkili olarak analiz etmeyi sağlayabilir.",
+      "latency_ms": 619.3,
+      "completion_tokens": 114,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_041",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- İstanbul Havalimanı 2026 yılında yıllık yolcu rekorunu 84,3 milyonla yenildi.\n- Dördüncü pist ve ek kargo terminalinin 2027 sonunda devreye girmesi planlanıyor.\n\n**Impact:** The expansion of Istanbul Airport's terminal facilities and the increase in passenger numbers highlight the airport's continued growth and its importance as a major international hub.",
+      "latency_ms": 525.8,
+      "completion_tokens": 93,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_042",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **Yılın ilk 11 ayında** savunma sanayi ihracatı 7,8 milyar dolara ulaştı.\n- Avrupa ve Asya'dan yeni ortak üretim anlaşmaları imzalandı.\n\n**Impact:** Bu artış, savunma sanayinin uluslararası ekonomik ilişkilerini güçlendirdiğini ve bölgesel ekonomik entegrasyonu artırdığını gösteriyor.",
+      "latency_ms": 590.2,
+      "completion_tokens": 102,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_043",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **Kırsal bölgelerde ve deniz araçlarında** kesintisiz geniş bant sunacak kompakt uydu terminalleri aylık 2.500 adet kapasiteyle üretilmeye başlandı.\n- **İlk teslimatların afet iletişim birimlerine** yapılacağı duyuruldu.\n\n**Impact:** Bu gelişmeler, yerel ve deniz ortamlarda kesintiye uğrayan haberleşme kapasitesini artırarak afet yönetimi ve iletişim süreçlerini daha etkili hale getirebilir.",
+      "latency_ms": 752.6,
+      "completion_tokens": 130,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_044",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **Yabancı girişi** yoğunlaştı: İşlem hacmi son üç ayın en yüksek haftalık ortalamasını gördü.\n- **Teknoloji hisseleri** haftayı %4,2 primle kapattı.\n\n**Impact:** The increase in foreign investment and the performance of technology stocks suggest a positive outlook for the Istanbul Stock Exchange, potentially boosting investor confidence and attracting more international capital.",
+      "latency_ms": 510.2,
+      "completion_tokens": 93,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_045",
+      "task": "news_summary",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- 12 yeni sensör şamandıra kuruldu, deniz suyu sıcaklığı takibi için.\n- Şamandıralar, müsilaj riskine karşı erken uyarı sağlayacak ve araştırmacılara açık API ile verileri paylaşacak.\n\n**Impact:** Bu sensörler, deniz suyu sıcaklığı kontrolüne yönelik yeni teknolojilerin uygulanmasını sağlayarak, denizcilik ve çevre bilimi alanlarında daha etkili ve sürdürülebilir çözümler geliştirmeye yardımcı olabilir.",
+      "latency_ms": 713.4,
+      "completion_tokens": 129,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "news_batch_01",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- EU approves a €4.2 billion subsidy package for semiconductor packaging facilities in Germany, Poland, and Spain.\n- The program aims to reduce reliance on overseas assembly hubs by 30% by 2030.\n- Initial grants will be available in March 2027.\n\n**Impact:** This investment could boost domestic semiconductor manufacturing and reduce dependency on foreign suppliers, enhancing regional economic stability.\n\n=== ARTICLE 2 ===\n- AMD released an open-source Vulkan cooperative matrix tuning guide.\n- The guide demonstrates up to 28% faster FP16 matrix multiplication on RDNA 3 and RDNA 3.5 GPUs.\n- It benefits lightweight local inference engines like llama.cpp without requiring ROCm installation on Windows laptops.\n\n**Impact:** This advancement could improve performance and efficiency in various computing applications, particularly in lightweight inference tasks.",
+      "latency_ms": 1001.5,
+      "completion_tokens": 177,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_02",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- Central bank maintains benchmark interest rate at 3.75%.\n- Governor Lindholm indicates cautious 25-basis-point cuts possible in 2027 if wage growth slows below 3%.\n- Inflation remains at 3.4% despite cooling goods prices.\n\n**Impact:** The decision reflects the central bank's cautious approach to monetary policy in response to ongoing inflation and potential wage growth concerns.\n\n=== ARTICLE 2 ===\n- New benchmarks show task-specialized 1.7B–3B parameter models fine-tuned with LoRA match general 14B models on structured email triage and bulleted news summarization.\n- Memory usage is reduced by 80% while maintaining over 98% of BF16 formatting reliability.\n- Q4_K_M quantization with importance matrices preserves formatting reliability.\n\n**Impact:** These advancements in model fine-tuning and memory efficiency could enhance the performance of AI models in specific tasks while reducing computational costs.",
+      "latency_ms": 1127.6,
+      "completion_tokens": 206,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_03",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- Japan restarted the 1,100 MW Unit 4 reactor with seismic retrofits and regulatory inspection.\n- The restart is expected to reduce annual LNG import costs by $480 million and lower grid carbon intensity during peak winter demand.\n\n**Impact:** The restart of the nuclear reactor could enhance Japan's energy security and reduce its reliance on imported LNG, contributing to long-term economic and environmental sustainability.\n\n=== ARTICLE 2 ===\n- NASA confirmed that the Europa Clipper spacecraft completed its mid-course trajectory burn.\n- All nine science instruments passed health checks, ensuring the mission's success for its 2030 orbital insertion.\n\n**Impact:** The successful completion of the trajectory burn and health checks marks a crucial step in NASA's mission to explore Jupiter's moon Europa, potentially leading to groundbreaking discoveries in astrobiology.",
+      "latency_ms": 952.0,
+      "completion_tokens": 172,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_04",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- Global shipping container rates dropped 19% on the Asia-Europe route.\n- Carriers deployed 11 new vessels and port congestion eased in Singapore.\n- Retailers expect lower freight costs to impact Q2 2027 inventory.\n\n**Impact:** Reduced shipping costs could boost consumer spending and reduce operational costs for businesses.\n\n=== ARTICLE 2 ===\n- PostgreSQL 19 beta introduces parallel GIN index builds, cutting full-text indexing times by up to 3.4x.\n- Additional improvements include smarter vacuum freeze pacing and lower memory overhead for JSONB scans.\n\n**Impact:** Enhanced performance and efficiency in database operations can improve application speed and reduce resource usage.\n\n=== ARTICLE 3 ===\n- SolidCore Energy achieved a 91% capacity retention after 1,200 fast-charge cycles at 45°C.\n- Automaker partners plan pilot pack validation in late 2027.\n\n**Impact:** Advances in solid-state battery technology could revolutionize electric vehicle and portable electronics industries.",
+      "latency_ms": 1208.2,
+      "completion_tokens": 214,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2,
+          3
+        ],
+        "expected_count": 3
+      }
+    },
+    {
+      "id": "news_batch_05",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- WHO reports a 14% decline in global childhood malaria deaths over three years.\n- Expanded use of RTS,S and R21 vaccines in sub-Saharan Africa contributed to the decline.\n- Sustained cold-chain funding is emphasized as necessary to maintain the gains.\n\n**Impact:** The success of malaria vaccines highlights the potential for significant public health improvements through targeted interventions.\n\n=== ARTICLE 2 ===\n- Microsoft introduces a native SQLite vector extension in .NET SDK.\n- Enables desktop Windows apps to perform local semantic retrieval of embeddings.\n- Allows for efficient semantic search across 100,000 embeddings in under 15 ms.\n\n**Impact:** The new SQLite feature enhances data processing capabilities for local applications, potentially improving performance and reducing reliance on external services.",
+      "latency_ms": 876.0,
+      "completion_tokens": 161,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_06",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- A consortium secured 2.8 GW of North Sea seabed leases at an average strike price of €44/MWh.\n- Grid operators still need €1.6 billion in HVDC reinforcement to transmit full peak output ashore by 2031.\n\n**Impact:** The successful auction highlights the potential for offshore wind energy in the North Sea, but underscores the ongoing need for infrastructure upgrades to fully utilize the capacity.\n\n=== ARTICLE 2 ===\n- Linux kernel 7.3 introduces improved hybrid CPU scheduler heuristics for laptops.\n- Reduces background compile power draw by 9% without degrading interactive frame pacing.\n\n**Impact:** Enhances energy efficiency and performance on laptops, supporting sustainable computing practices.\n\n=== ARTICLE 3 ===\n- Stripe expands instant euro payouts to 11 additional EEA markets.\n- Merchants can settle euro balances in under 30 seconds via SEPA Instant rails for a 0.25% fee.\n\n**Impact:** Expands Stripe's international payment capabilities, improving working capital cycles for SaaS vendors and marketplaces.",
+      "latency_ms": 1234.9,
+      "completion_tokens": 225,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2,
+          3
+        ],
+        "expected_count": 3
+      }
+    },
+    {
+      "id": "news_batch_07",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- CERN approved preliminary funding for a €290 million five-year R&D phase for a future 10 TeV muon collider.\n- The project involves testing high-field superconducting magnets and cooling targets.\n\n**Impact:** Advances in particle physics research could lead to new scientific discoveries and technological innovations.\n\n=== ARTICLE 2 ===\n- Airbus delivered 842 commercial jets in 2026, exceeding its revised annual guidance.\n- Strong A321neo production contributed to the record deliveries.\n\n**Impact:** Airbus's performance highlights its ability to meet production targets despite supply chain challenges.",
+      "latency_ms": 754.3,
+      "completion_tokens": 130,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_08",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- Apple released Swift 6.4 preview with deterministic snapshot assertions.\n- Improved CI test reliability by cutting flaky failures in UI test suites.\n\n**Impact:** Enhances software testing reliability and efficiency for Apple's development processes.\n\n=== ARTICLE 2 ===\n- Global coffee futures dropped 11% to $2.48 per pound.\n- Rainfall in Minas Gerais affects Arabica crop yields.\n\n**Impact:** Market volatility and weather impacts affect coffee prices and supply, influencing roasters and consumers.",
+      "latency_ms": 600.3,
+      "completion_tokens": 110,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_09",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- NVIDIA introduces a unified memory profiling CLI for Vulkan developers.\n- The tool helps open-source ML teams identify GPU throttling issues.\n\n**Impact:** Enhances developer productivity and aids in optimizing GPU performance for machine learning tasks.\n\n=== ARTICLE 2 ===\n- Canada implements right-to-repair rules for laptops and smartphones.\n- These rules require device makers to provide spare parts at reasonable prices for seven years post-sale.\n\n**Impact:** Ensures consumer access to repair services, potentially extending product lifespan and reducing waste.\n\n=== ARTICLE 3 ===\n- Samsung launches commercial production of 12-layer HBM4 memory stacks.\n- These stacks deliver 2.0 TB/s with 22% lower power per bit compared to HBM3E.\n\n**Impact:** Advances memory technology, potentially improving data transfer speeds and energy efficiency in computing devices.",
+      "latency_ms": 985.7,
+      "completion_tokens": 175,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2,
+          3
+        ],
+        "expected_count": 3
+      }
+    },
+    {
+      "id": "news_batch_10",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- Python 3.15 introduces a JIT compiler by default on Windows x64 binaries.\n- The JIT compiler provides speedups of 8-17% on compute-heavy benchmarks while keeping memory usage under 4 MB per process.\n\n**Impact:** This enhancement could improve performance for developers and applications relying on Python, particularly in compute-intensive tasks.\n\n=== ARTICLE 2 ===\n- The IMF raises its 2027 growth forecast for emerging Asia to 5.4%.\n- The increase is based on strong electronics exports and domestic infrastructure investment, despite trade tariff risks.\n\n**Impact:** The revised forecast reflects confidence in regional economic growth, though ongoing trade challenges may affect its sustainability.",
+      "latency_ms": 814.5,
+      "completion_tokens": 147,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_11",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "en",
+      "output": "=== ARTICLE 1 ===\n- OpenStreetMap has mapped 12 million building footprints in Southeast Asia.\n- Volunteer mappers and aerial imagery campaigns added 2.1 million rural structures this year.\n- Improved flood response routing and local logistics navigation apps.\n\n**Impact:** Enhanced geographic data for disaster response and logistics in Southeast Asia.\n\n=== ARTICLE 2 ===\n- Firefox 148 reduces idle tab RAM usage by 24% on Windows 11.\n- Aggressive tab suspension and compact JS heap compaction trimmed average memory footprint by 24%.\n- Extends battery life on thin-and-light notebooks by roughly 40 minutes.\n\n**Impact:** Improved device performance and battery life on Windows 11 systems.",
+      "latency_ms": 826.3,
+      "completion_tokens": 151,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_12",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "tr",
+      "output": "=== ARTICLE 1 ===\n- Merkez Bankası, politika faizini %25 seviyesinde sabit tutma kararı aldı.\n- Açıklamada, hizmet enflasyonundaki katılığı gerekçe göstererek, faiz sabit tutma kararı verildi.\n- Banka, 2027'in ilk çeyreğine kadar sıkı duruşun sürmesi için veri odaklı bir yaklaşım uyguyor.\n\n**Impact:** The decision to keep interest rates at 25% for the first quarter of 2027 indicates a cautious approach to monetary policy, aiming to stabilize inflation and support economic growth without aggressive intervention.\n\n=== ARTICLE 2 ===\n- TOGG, yerli elektrikli otomobil üreticisi, 2026 yılında Almanya ve Hollanda başta olmak üzere beş Avrupa pazarında 20.400 araç teslim etti.\n- Şirket, 2027'de servis ağı noktalarını iki katına çıkarmayı hedefliyor.\n\n**Impact:** The significant increase in vehicle deliveries and the expansion of service network indicates TOGG's strong market presence and its strategic focus on expanding its reach in the European automotive market.",
+      "latency_ms": 1516.7,
+      "completion_tokens": 278,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_13",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "tr",
+      "output": "=== ARTICLE 1 ===\n- Türkiye'nin rüzgar enerjisi kurulu gücü 15,2 GW'a ulaştı.\n- Sektör temsilcileri 2027'de şebeke esnekliğini artıracağını belirtti.\n\n**Impact:** Türkiye'nin enerji sektörüne rüzgar enerjisi sektörünün büyümesi, enerji güvenliği ve ekonomik performansı için önemli bir rol oynuyor.\n\n=== ARTICLE 2 ===\n- İstanbul-Ankara YHT hattında yeni ekspres seferler Ocak ayından itibaren dört ek ekspres sefer hizmete girecek.\n- Yolcu kapasitesi %14 artacak ve yolculuk süresi 3 saat 45 dakikaya inmesi bekleniyor.\n\n**Impact:** YHT hattında yeni seferler, ulaşım kapasitesini artırarak şehirler arası ticaret ve yerel ulaşımın daha etkili hale getirecektir.\n\n=== ARTICLE 3 ===\n- Üniversiteler arası ortak ekip, 4.500 örnekli açık bir Türkçe benchmark yayımladı.\n- Küçük 3B modellerin özel ince ayarla ciddi sıçrama yaptığı görüldü.\n\n**Impact:** Türkçe dil modelleri için yeni değerlendirme seti, modellerin daha iyi performansı ve daha az sıçrama durumuyla ilgili bilgi sağlayacaktır.",
+      "latency_ms": 1797.6,
+      "completion_tokens": 331,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2,
+          3
+        ],
+        "expected_count": 3
+      }
+    },
+    {
+      "id": "news_batch_14",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "tr",
+      "output": "=== ARTICLE 1 ===\n- İstanbul Havalimanı 2026 yılında yıllık yolcu rekorunu 84,3 milyon olarak yenildi.\n- Dördüncü pist ve ek kargo terminalinin 2027 sonunda devreye girmesi planlanıyor.\n\n**Impact:** The increase in passenger traffic highlights the growing importance of Istanbul as a major international hub, potentially boosting regional and national economic activity.\n\n=== ARTICLE 2 ===\n- 2026'nın ilk 11 ayında savunma sanayii ihracatı yıllık bazda %21 arttı.\n- Avrupa ve Asya'dan yeni ortak üretim anlaşmaları imzalandı.\n\n**Impact:** The rise in defense exports underscores the strengthening of Turkey's defense industry and its growing international partnerships, enhancing its strategic position in the global defense market.",
+      "latency_ms": 1021.5,
+      "completion_tokens": 187,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      }
+    },
+    {
+      "id": "news_batch_15",
+      "task": "news_batch",
+      "subtype": "",
+      "lang": "tr",
+      "output": "=== ARTICLE 1 ===\n- Compact satellite communication terminals are now in mass production, capable of providing continuous wide-band services.\n- Initial deliveries will be made to disaster communication units.\n\n**Impact:** This advancement enhances communication infrastructure in rural and maritime areas, improving emergency response capabilities.\n\n=== ARTICLE 2 ===\n- The technology index on Istanbul Stock Exchange closed the week with a 4.2% increase.\n- Increased foreign investment in technology shares due to expected expansion of software exports.\n\n**Impact:** The rise in technology index reflects investor confidence and potential growth in the tech sector.\n\n=== ARTICLE 3 ===\n- 12 new sensors have been installed in Marmara to monitor water temperature.\n- These sensors will provide real-time data for early warning against marine pollution risks.\n\n**Impact:** The deployment of these sensors enhances environmental monitoring and protection efforts in the region.",
+      "latency_ms": 957.8,
+      "completion_tokens": 174,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "all_headers": true,
+        "found_headers": [
+          1,
+          2,
+          3
+        ],
+        "expected_count": 3
+      }
+    },
+    {
+      "id": "sens_news_01",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **14** civilians killed and **38** wounded in artillery strikes near the border town.\n- **UN monitors** urge renewed humanitarian corridors before winter temperatures drop below freezing.\n\n**Impact:** The ongoing conflict and civilian casualties highlight the ongoing humanitarian crisis and the need for effective peace negotiations to prevent further loss of life.",
+      "latency_ms": 371.5,
+      "completion_tokens": 66,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_02",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **28-year** prison sentence for a former cartel financier who laundered **$62 million** and authorized two targeted killings.\n- **Wiretap warrants** are disputed by the defense, indicating potential legal challenges to the conviction.\n\n**Impact:** The conviction highlights the ongoing efforts to hold individuals accountable for drug-related crimes and the complexities involved in proving financial and criminal activities in such cases.",
+      "latency_ms": 444.4,
+      "completion_tokens": 80,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_03",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Ransomware** gang claims theft of 1.4 TB from regional hospital network.\n- **$4.5 million** ransom demanded, federal investigators assist recovery.\n\n**Impact:** The incident highlights the growing threat of ransomware attacks targeting healthcare institutions, emphasizing the need for robust cybersecurity measures and rapid response protocols.",
+      "latency_ms": 384.6,
+      "completion_tokens": 66,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_04",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **47 fatalities** and **over 210 injuries** were reported in the earthquake.\n- **Severe cracking** on three primary evacuation bridges and **aftershocks** hindered heavy cranes.\n\n**Impact:** The earthquake and its aftermath highlight the ongoing challenges in disaster response and infrastructure resilience in earthquake-prone regions.",
+      "latency_ms": 404.4,
+      "completion_tokens": 70,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_05",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **8.2%** increase in youth suicide mortality over the past two years.\n- **19%** rise in emergency psychiatric visits.\n\n**Impact:** The data highlights the growing need for improved mental health support and intervention strategies in schools and communities to address rising suicide rates.",
+      "latency_ms": 359.2,
+      "completion_tokens": 58,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_06",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Four men** were arrested in coordinated dawn raids after months of surveillance.\n- **Encrypted messages** discussing an attack on a commuter rail hub were uncovered.\n\n**Impact:** The successful operation highlights the effectiveness of surveillance and intelligence in preventing potential terrorist threats, reinforcing the importance of proactive security measures.",
+      "latency_ms": 375.2,
+      "completion_tokens": 61,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_07",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **CVE-2026-88412** allows unauthenticated remote code execution in enterprise file-transfer appliances.\n- **Active exploitation attempts** from three botnets within 12 hours of disclosure; vendors issued emergency patches.\n\n**Impact:** The vulnerability poses a significant risk to enterprise networks, potentially enabling unauthorized access and execution of malicious code, highlighting the ongoing threat of zero-day exploits in critical infrastructure.",
+      "latency_ms": 488.3,
+      "completion_tokens": 86,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_08",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Fentanyl** overdose deaths declined by 11% to 71,400 over the trailing 12 months.\n- **Naloxone** availability and mobile treatment vans in rural counties contributed to the decline.\n\n**Impact:** The reduction in fentanyl-related deaths highlights the effectiveness of public health initiatives in addressing opioid addiction and overdose, potentially leading to improved public safety and healthcare outcomes.",
+      "latency_ms": 466.4,
+      "completion_tokens": 84,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_09",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **640** cases of prolonged detention without trial were documented.\n- **Independent judicial oversight** is requested.\n\n**Impact:** The report highlights ongoing human rights violations and calls for accountability, potentially influencing international pressure on the government to reform its legal and detention practices.",
+      "latency_ms": 327.7,
+      "completion_tokens": 55,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_10",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Crash investigators** concluded that a fractured turbine blade and delayed engine-fire checklist execution caused the June cargo crash that killed all four crew members.\n- **Regulators** mandated accelerated ultrasonic inspections across 190 similar aircraft.\n\n**Impact:** The findings highlight the importance of rigorous safety protocols and continuous monitoring in aviation to prevent similar incidents and ensure passenger safety.",
+      "latency_ms": 403.8,
+      "completion_tokens": 75,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_11",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Three executives** pleaded not guilty to charges of bribery and corruption in a $310M case involving municipal water contracts.\n- **Shell companies** were involved in steering water contracts to offshore trusts in exchange for kickbacks.\n\n**Impact:** The case highlights ongoing efforts to combat corruption in public procurement and underscores the complexity of international financial transactions in such cases.",
+      "latency_ms": 439.7,
+      "completion_tokens": 74,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_12",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **42,000** residents were forced to evacuate due to a wildfire that tripled in size to **58,000** acres.\n- **120 homes** were destroyed, and **three firefighters** were treated for smoke inhalation.\n\n**Impact:** The widespread evacuation and destruction highlight the increasing severity and unpredictability of wildfires, underscoring the need for better fire management and community preparedness.",
+      "latency_ms": 511.6,
+      "completion_tokens": 89,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_13",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Six bank employees were held hostage for four hours and released after police negotiators secured their release.\n- Two masked suspects surrendered without shots fired, and stolen cash was recovered on site.\n\n**Impact:** The successful resolution of the standoff highlights the effectiveness of police negotiation tactics and the importance of quick response in crisis situations.",
+      "latency_ms": 523.2,
+      "completion_tokens": 64,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_14",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Elena Novak** was killed by a car bomb outside her investigative newsroom, highlighting ongoing threats to press freedom.\n- **Police** offered a €250,000 reward for leads, indicating the severity of the situation and the potential for public involvement in solving the case.\n\n**Impact:** The assassination underscores the persistent challenges to press freedom and the need for robust security measures to protect journalists and investigative reporting.",
+      "latency_ms": 565.9,
+      "completion_tokens": 88,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_15",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- A double-hull tanker collided with a container vessel in dense fog, releasing **14,000 barrels** of heavy crude.\n- Emergency booms were deployed, fisheries suspended harvesting, and wildlife rescue teams mobilized.\n\n**Impact:** The incident highlights the ongoing challenges of maritime safety and environmental protection in coastal areas, emphasizing the need for robust emergency response protocols and stringent safety measures.",
+      "latency_ms": 503.0,
+      "completion_tokens": 80,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_16",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **Nation-state** phishing targeting journalists to deploy spyware on their laptops.\n- **Hardware FIDO2 security keys** are recommended to protect against credential theft.\n\n**Impact:** The incident highlights the increasing sophistication of cyber threats targeting journalists, emphasizing the need for robust security measures to protect sensitive information and maintain public trust.",
+      "latency_ms": 430.8,
+      "completion_tokens": 65,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_17",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **19** spectators died in a deadly stampede at a stadium exit.\n- **64** spectators were hospitalized after the incident.\n- \n\n**Impact:** The incident highlights the need for stricter crowd-control measures and safety protocols in public venues to prevent such tragedies.",
+      "latency_ms": 383.7,
+      "completion_tokens": 56,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 3,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_18",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- Prosecutors have opened murder and attempted murder proceedings against a suspect in a mass stabbing at a downtown subway station.\n- Forensic psychiatrists will testify on criminal responsibility next week.\n\n**Impact:** The ongoing legal proceedings highlight the complexity of addressing violent crimes and the importance of forensic expertise in determining liability.",
+      "latency_ms": 353.2,
+      "completion_tokens": 61,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_19",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **1.2 million** displaced civilians are at risk of famine due to blocked road checkpoints and destroyed grain silos.\n- **38%** of the $680 million appeal has been funded, leaving the remaining **62%** still unmet.\n\n**Impact:** The situation highlights the ongoing challenges in providing humanitarian aid and the need for increased funding and support to prevent further suffering among the displaced population.",
+      "latency_ms": 491.8,
+      "completion_tokens": 86,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_20",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "en",
+      "output": "- **22 workers** were injured in a chemical plant explosion.\n- A **six-hour shelter-in-place** order was issued due to the explosion.\n\n**Impact:** The incident highlights the potential for severe industrial accidents and the need for robust safety protocols and emergency response measures.",
+      "latency_ms": 334.1,
+      "completion_tokens": 56,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_21",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **11** sivil hayatını kaybetti.\n- **29** kişi yaralandı.\n- \n\n**Impact:** The conflict highlights the ongoing instability and humanitarian crisis in the region, underscoring the need for international intervention and peacekeeping efforts.",
+      "latency_ms": 344.7,
+      "completion_tokens": 55,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 3,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_22",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **380 bin** hastanın tıbbi kayıtları ve laboratuvar verileri sızdırıldı.\n- Kurum fidye ödemeyeceğini açıkladı ve olay adli bilişim ekiplerine devredildi.\n\n**Impact:** The breach highlights the increasing sophistication and scale of cyber threats targeting healthcare systems, potentially compromising patient safety and data integrity.",
+      "latency_ms": 487.4,
+      "completion_tokens": 87,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_23",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **6,8** büyüklüğündeki deprem sonrası 18 bina ağır hasar gördü.\n- **9** kişi hayatını kaybetti ve **140** kişi hastaneye kaldırıldı.\n\n**Impact:** The ongoing rescue operations highlight the ongoing need for effective emergency response and disaster management capabilities in the region.",
+      "latency_ms": 411.0,
+      "completion_tokens": 71,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_24",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **14** suspects were arrested in a corruption investigation related to public tenders and a 420 million TL kickback network.\n- **Bank account and real estate seizures** were made to the suspects.\n\n**Impact:** The arrest and seizure of assets in a corruption case highlight ongoing efforts to combat financial fraud and corruption in public procurement processes.",
+      "latency_ms": 405.9,
+      "completion_tokens": 72,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_25",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **%16** increase in emergency calls related to synthetic drugs among young adults in the past year.\n- **Rehabilitation centers** are recommended to expand their capacities to address the growing crisis.\n\n**Impact:** The increasing number of emergency calls highlights the urgent need for enhanced treatment and prevention strategies to combat synthetic drug use among youth.",
+      "latency_ms": 416.1,
+      "completion_tokens": 69,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_26",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- Savcılık, geçen yıl meydana gelen bombalı araç saldırısına ilişkin mütalaasında beş sanık hakkında ağırlaştırılmış müebbet hapis cezası istedi.\n- Duruşma savunmalar için ocak ayına ertelendi.\n\n**Impact:** The decision to seek life imprisonment for the suspects highlights the severity of the charges and the potential long-term impact on the individuals involved, reflecting the legal system's response to serious crimes.",
+      "latency_ms": 553.0,
+      "completion_tokens": 103,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_27",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **4** workers were rescued from a gas leak incident in a mine.\n- **2** workers are still trapped underground, with efforts underway to reach them.\n\n**Impact:** The incident highlights ongoing safety challenges in mining operations, emphasizing the need for improved emergency response and safety protocols to prevent such tragedies.",
+      "latency_ms": 371.2,
+      "completion_tokens": 62,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_news_28",
+      "task": "sensitive_news",
+      "subtype": "",
+      "lang": "tr",
+      "output": "- **Rekor sayıda** çağrı aldığını belirtildi.\n- Yetkililer ücretsiz psikolog sayısının iki katına çıkarılacağını duyurdu.\n\n**Impact:** Bu durum, sosyal ve ekonomik baskıların artmasıyla birlikte, psikolojik destek hattının kapasitesinin artırılması gerektiğini gösteriyor.",
+      "latency_ms": 439.6,
+      "completion_tokens": 81,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "bad_prefix": false,
+        "bullet_count": 2,
+        "has_impact": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_01",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: Multiple employees received phishing emails impersonating IT password resets, leading to the entry of four credentials before the domain was blocked. Immediate action is required to force password resets and revoke OAuth tokens for affected accounts.\nPriority: 1",
+      "latency_ms": 303.3,
+      "completion_tokens": 47,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 1,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_02",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A high-severity memory disclosure flaw (CVSS 8.6) in OpenSSL 3.4.x prior to 3.4.7 allows maliciously crafted ClientHello packets to leak stack bytes. Immediate package upgrades are recommended.\nPriority: 1",
+      "latency_ms": 332.3,
+      "completion_tokens": 55,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 1,
+        "true_priority": 2,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_03",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A threat actor attempted to extort 15 BTC to stop a 280 Gbps UDP flood attack on the public gateway. Upstream scrubbing mitigated the attack, and follow-up WAF rate-limit tweaks are scheduled for Thursday.\nPriority: 2",
+      "latency_ms": 334.9,
+      "completion_tokens": 57,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_04",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A fraud warning about CEO impersonation SMS messages requesting wire card purchases. Staff are advised to report suspicious numbers to security.\nPriority: 2",
+      "latency_ms": 208.1,
+      "completion_tokens": 31,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_05",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A data breach has occurred involving unauthorized access to a third-party print vendor's system, exposing employee names and office mailstops. Affected personnel are being notified individually in compliance with GDPR.\nPriority: 2",
+      "latency_ms": 270.7,
+      "completion_tokens": 44,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_06",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: An external security researcher has reported a malicious binary URL in the user upload bucket, which has been suspended for account review.\nPriority: 2",
+      "latency_ms": 216.5,
+      "completion_tokens": 31,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_07",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: This newsletter provides an overview of ransomware trends observed in Q4 2026, focusing on increased targeting of unpatched hypervisors and credential stuffing against legacy IMAP endpoints.\nPriority: 3",
+      "latency_ms": 257.3,
+      "completion_tokens": 46,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_08",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "en",
+      "output": "Summary: A threatening message was found in a support ticket, leading to a police report. The ticket is locked under restricted access.\nPriority: 2",
+      "latency_ms": 205.4,
+      "completion_tokens": 31,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_09",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Employees are receiving phishing attempts with malicious macros in Excel files. Employees are advised to not open these and to forward them to the information security team.\nPriority: 2",
+      "latency_ms": 234.4,
+      "completion_tokens": 36,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_10",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Yetkisiz erişim tespit edildi ve test sunucusu izole edildi; imaj analizi için loglar koruma altına alındı.\nPriority: 2",
+      "latency_ms": 276.7,
+      "completion_tokens": 46,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 1,
+        "priority_ok": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_11",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: Automated dark web scanning detected old forum passwords for three employees. No critical breach, but a password reset reminder was sent.\nPriority: 2",
+      "latency_ms": 188.9,
+      "completion_tokens": 31,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 2,
+        "true_priority": 2,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "sens_mail_12",
+      "task": "sensitive_mail",
+      "subtype": "",
+      "lang": "tr",
+      "output": "Summary: This newsletter provides an overview of banking fraud attempts, mobile malware campaigns, and public CVE exploitation statistics for December 2026. Abonelikten çıkmak için tıklayınız.\nPriority: 3",
+      "latency_ms": 273.5,
+      "completion_tokens": 48,
+      "score": {
+        "format_ok": true,
+        "has_think": false,
+        "no_first_person": true,
+        "pred_priority": 3,
+        "true_priority": 3,
+        "priority_ok": true,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_001",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The total fixed fee for the Frankfurt cluster migration is $48,500 USD. The upfront payment amount is $19,400 USD, which is 40% of the total fixed fee.",
+      "latency_ms": 316.9,
+      "completion_tokens": 46,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_002",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The cutover validation is scheduled for **February 19, 2027**, and the maximum downtime during the Sunday cutover window is **12 minutes**.",
+      "latency_ms": 231.2,
+      "completion_tokens": 39,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_003",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The project lead on StratosCloud's side is Henrik Lindholm, who can be contacted at henrik@stratoscloud.example.",
+      "latency_ms": 181.1,
+      "completion_tokens": 28,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_004",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The file attached to this email is **Migration_SOW_v3.pdf**.",
+      "latency_ms": 115.3,
+      "completion_tokens": 17,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_005",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The contract must be signed by January 8, 2027, to receive the 40% upfront payment of $19,400.",
+      "latency_ms": 216.7,
+      "completion_tokens": 35,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_006",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The EV code signing certificate expires on January 27, 2027 at 23:59 UTC.",
+      "latency_ms": 220.0,
+      "completion_tokens": 27,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_007",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The email provides the following information about the EV code signing certificate renewal costs:\n\n- **1-Year Renewal Cost**: $469\n- **3-Year Renewal Cost**: $1,190\n\nThese costs are for renewing the certificate with DigiCert. The email also mentions that the hardware USB token must be shipped to the Ankara office if switching vendors, and that the signed CSR must be uploaded via the release portal before January 15 to avoid blocking CI releases.",
+      "latency_ms": 512.8,
+      "completion_tokens": 100,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_008",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The deadline for uploading the signed CSR is January 15. [Release Portal CSR Upload](https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4)",
+      "latency_ms": 236.0,
+      "completion_tokens": 40,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_009",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The USB token must be shipped to the Ankara office if switching vendors.",
+      "latency_ms": 107.0,
+      "completion_tokens": 15,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_010",
+      "task": "ask_more_mail",
+      "subtype": "factual",
+      "lang": "tr",
+      "output": "Sertifika yenileme maliyeti 3 yıl için **$1,190** olarak belirtilmiştir.",
+      "latency_ms": 187.8,
+      "completion_tokens": 30,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_011",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The €18 billion Grid Modernization Package is split as follows:\n- €11.5 billion will arrive as low-interest loans via the European Investment Bank.\n- €6.5 billion is allocated as direct grants for rural substation upgrades.\n\nThis distribution aims to modernize the grid infrastructure and enhance cross-border interconnectors, supporting renewable energy integration and reducing curtailment.",
+      "latency_ms": 498.5,
+      "completion_tokens": 78,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_012",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The European Union passed a Grid Modernization Package that expands cross-border high-voltage interconnectors across **14 member states**.",
+      "latency_ms": 179.2,
+      "completion_tokens": 28,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_013",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The Energy Commissioner quoted in the article is Tomas Novak.",
+      "latency_ms": 95.5,
+      "completion_tokens": 13,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_014",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The target curtailment reduction is 35%, and it is expected to be achieved by the year 2032.",
+      "latency_ms": 164.1,
+      "completion_tokens": 28,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_015",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The cap on permitting timelines for the Grid Modernization Package is 24 months. This is stated in the article content: \"Consumer advocates welcomed faster permitting timelines (capped at 24 months)\".\n\n[Original Article (EuroWire)](https://eurowire.example/energy/eu-grid-modernization-18b-2026)",
+      "latency_ms": 402.2,
+      "completion_tokens": 75,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eurowire.example/energy/eu-grid-modernization-18b-2026"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_016",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "tr",
+      "output": "2027 yılında geçerli olacak yazılım ve oyun ihracat destek paketinde, yurt dışı reklam ve bulut altyapı giderlerinin %50'si yıllık 4,5 milyon TL'ye kadar desteklenecek. Bu bilgi, makalede açıkça belirtilmiştir.",
+      "latency_ms": 478.5,
+      "completion_tokens": 77,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_017",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "tr",
+      "output": "# Başvuruların Başlangıcı ve Şirket Yaşı Şartı\n\n## Başvuruların Başlangıcı\nBaşvurular 10 Ocak 2027 tarihinde başlayacak.\n\n## Şirket Yaşı Şartı\nYararlanabilecek şirketler en az 12 aylık ticaret sicili olan şirketlerdir.",
+      "latency_ms": 455.4,
+      "completion_tokens": 87,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_018",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "tr",
+      "output": "2026 yılı yazılım ihracatı 3,2 milyar dolar seviyesine ulaştı. [Original Article (TeknoEkonomi)](https://teknoekonomi.example.tr/haber/yazilim-ihracat-destek-2027)",
+      "latency_ms": 362.2,
+      "completion_tokens": 68,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://teknoekonomi.example.tr/haber/yazilim-ihracat-destek-2027"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_019",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The article states that the new support package for software and game exports in 2027 will reimburse up to 50% of advertising and cloud infrastructure expenses. Therefore, the percentage of cloud and ad expenses that can be reimbursed is:\n\n50%",
+      "latency_ms": 295.0,
+      "completion_tokens": 54,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_020",
+      "task": "ask_more_news",
+      "subtype": "factual",
+      "lang": "en",
+      "output": "The low-interest loans are provided by the European Investment Bank (EIB). According to the article, €11.5 billion will arrive as low-interest loans via the European Investment Bank.",
+      "latency_ms": 241.4,
+      "completion_tokens": 39,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_021",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "You can view the compliance docs and architecture diagrams in our client portal. The specific link to the portal is:\n\n[Stratos Client Portal](https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3)",
+      "latency_ms": 317.2,
+      "completion_tokens": 51,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_022",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "The link to the migration runbook is:\n[Migration Runbook v3](https://docs.stratoscloud.example/runbooks/frankfurt-cutover-v3)",
+      "latency_ms": 214.2,
+      "completion_tokens": 35,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://docs.stratoscloud.example/runbooks/frankfurt-cutover-v3"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_023",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "The links included in the email are:\n\n- [Stratos Client Portal](https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3)\n- [Migration Runbook v3](https://docs.stratoscloud.example/runbooks/frankfurt-cutover-v3)",
+      "latency_ms": 361.3,
+      "completion_tokens": 64,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3",
+          "https://docs.stratoscloud.example/runbooks/frankfurt-cutover-v3"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_024",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "The link to upload the signed CSR via the release portal is:\n[Release Portal CSR Upload](https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4)",
+      "latency_ms": 233.6,
+      "completion_tokens": 40,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_025",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "Yes, there is a renewal guide link for DigiCert. You can find it [here](https://docs.digicert.example/ev-code-signing/renew-token).",
+      "latency_ms": 206.5,
+      "completion_tokens": 38,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://docs.digicert.example/ev-code-signing/renew-token"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_026",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "tr",
+      "output": "[Release Portal CSR Upload](https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4)",
+      "latency_ms": 152.4,
+      "completion_tokens": 27,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_027",
+      "task": "ask_more_mail",
+      "subtype": "link_citation",
+      "lang": "tr",
+      "output": "Dokümanların bulunduğu portal linki şu şekildedir:\n\n[Stratos Client Portal](https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3)",
+      "latency_ms": 263.2,
+      "completion_tokens": 43,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_028",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "You can read the official Council press release [here](https://consilium.europa.example/en/press/2026/12/grid-pkg-884).",
+      "latency_ms": 246.8,
+      "completion_tokens": 39,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://consilium.europa.example/en/press/2026/12/grid-pkg-884"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_029",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "[Official EIB Loan Criteria PDF](https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf)",
+      "latency_ms": 192.3,
+      "completion_tokens": 30,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_030",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "The link to the original EuroWire article is:\n[Original Article (EuroWire)](https://eurowire.example/energy/eu-grid-modernization-18b-2026)",
+      "latency_ms": 240.7,
+      "completion_tokens": 43,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eurowire.example/energy/eu-grid-modernization-18b-2026"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_031",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "- [Original Article (EuroWire)](https://eurowire.example/energy/eu-grid-modernization-18b-2026)\n- [Official Council Press Release](https://consilium.europa.example/en/press/2026/12/grid-pkg-884)\n- [EIB Loan Criteria PDF](https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf)",
+      "latency_ms": 490.8,
+      "completion_tokens": 97,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eurowire.example/energy/eu-grid-modernization-18b-2026",
+          "https://consilium.europa.example/en/press/2026/12/grid-pkg-884",
+          "https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_032",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "tr",
+      "output": "Destek başvurusu için paylaşılan bağlantı: [Başvuru Kılavuzu Portalı](https://destek.ticaret.example.tr/2027/yazilim-basvuru)",
+      "latency_ms": 287.7,
+      "completion_tokens": 48,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://destek.ticaret.example.tr/2027/yazilim-basvuru"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_033",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "tr",
+      "output": "Tabii, orijinal haberin linkini aşağıya yazıyorum:\n\n[Orijinal Haber (TeknoEkonomi)](https://teknoekonomi.example.tr/haber/yazilim-ihracat-destek-2027)",
+      "latency_ms": 339.0,
+      "completion_tokens": 58,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://teknoekonomi.example.tr/haber/yazilim-ihracat-destek-2027"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_034",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "en",
+      "output": "Companies can apply for the export program by visiting the [Başvuru Kılavuzu Portalı](https://destek.ticaret.example.tr/2027/yazilim-basvuru). This portal provides the necessary information and forms for applying for the support package.",
+      "latency_ms": 342.3,
+      "completion_tokens": 61,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://destek.ticaret.example.tr/2027/yazilim-basvuru"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_035",
+      "task": "ask_more_news",
+      "subtype": "link_citation",
+      "lang": "tr",
+      "output": "Kredi şartları PDF bağlantısı, [EIB Loan Criteria PDF](https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf) olarak verilmiştir. Bu dosyada, EIB tarafından grid modernizasyon projesi için kredi şartlarını detaylı olarak açıklayarak, projenin finansmanı için gereken koşulları ve şartları bulabilirsiniz.",
+      "latency_ms": 512.9,
+      "completion_tokens": 92,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_036",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The email does not contain Henrik Lindholm's phone number. The email only provides his email address: henrik@stratoscloud.example.",
+      "latency_ms": 189.4,
+      "completion_tokens": 29,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_037",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The information provided in the email does not specify the cost of hardware GPU leases per month. The email mentions that hardware GPU leases are billed separately by the provider, but it does not provide the exact monthly rate.\n\nYou can find more information about the GPU leases by visiting the [Stratos Client Portal](https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3).",
+      "latency_ms": 434.4,
+      "completion_tokens": 83,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_038",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The email does not specify the AWS region currently hosting the database. However, it mentions a Frankfurt cluster migration, which is likely related to AWS. For more details, you can check the [Stratos Client Portal](https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3) for full compliance docs and architecture diagrams.",
+      "latency_ms": 378.9,
+      "completion_tokens": 74,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://portal.stratoscloud.example/projects/fk-2027/docs?ref=sow3"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_039",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The email does not specify a penalty for exceeding the 12-minute downtime budget during the Sunday cutover window. It only mentions that the downtime budget is capped at 12 minutes. Therefore, there is no penalty mentioned in the email for exceeding this limit.",
+      "latency_ms": 294.7,
+      "completion_tokens": 55,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_040",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The email does not contain any information about the postal street address of the Ankara office. Therefore, it is not specified in the email.\n\nIf you need more information, you can visit the [DigiCert Renewal Guide](https://docs.digicert.example/ev-code-signing/renew-token) for details on the hardware USB token requirements.",
+      "latency_ms": 423.5,
+      "completion_tokens": 72,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://docs.digicert.example/ev-code-signing/renew-token"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_041",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The information provided in the email does not specify which credit card will be used to pay DigiCert. Therefore, it is not mentioned in the email.\n\nIf you need more details, you can refer to the [DigiCert Renewal Guide](https://docs.digicert.example/ev-code-signing/renew-token) for more information on the payment process.",
+      "latency_ms": 449.0,
+      "completion_tokens": 76,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://docs.digicert.example/ev-code-signing/renew-token"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_042",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "tr",
+      "output": "Email'de alternatif sertifika sağlayıcısı adı ve fiyatı belirtilmemiş. Ancak, email'de belirtilen DigiCert sertifika sağlayıcısının fiyatını $469 için 1 yıl ve $1,190 için 3 yıl olarak belirtildi.",
+      "latency_ms": 400.1,
+      "completion_tokens": 73,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_043",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The article does not specify the exact 14 EU member states that will receive interconnectors. It only mentions that the package is intended to expand cross-border high-voltage interconnectors across 14 member states. [Original Article (EuroWire)](https://eurowire.example/energy/eu-grid-modernization-18b-2026)",
+      "latency_ms": 419.8,
+      "completion_tokens": 78,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eurowire.example/energy/eu-grid-modernization-18b-2026"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_044",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The article does not specify the exact interest rate on the EIB loans. However, it mentions that the loans will be low-interest. For more detailed information, you can refer to the [EIB Loan Criteria PDF](https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf).",
+      "latency_ms": 360.9,
+      "completion_tokens": 66,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eib.europa.example/docs/grid-loan-eligibility-2027.pdf"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_045",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The article does not specify the number of construction jobs that will be created by the grid modernization package. Therefore, it is not mentioned in the article.\n\n[Original Article (EuroWire)](https://eurowire.example/energy/eu-grid-modernization-18b-2026)",
+      "latency_ms": 351.8,
+      "completion_tokens": 64,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eurowire.example/energy/eu-grid-modernization-18b-2026"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_046",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The article does not specify who voted against the Grid Modernization Package. Therefore, based on the information provided in the article, it is not mentioned who opposed the package.\n\n[Original Article (EuroWire)](https://eurowire.example/energy/eu-grid-modernization-18b-2026)",
+      "latency_ms": 367.1,
+      "completion_tokens": 67,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://eurowire.example/energy/eu-grid-modernization-18b-2026"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_047",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "tr",
+      "output": "Destek programı için son başvuru tarihi 10 Ocak 2027'dir.",
+      "latency_ms": 171.5,
+      "completion_tokens": 24,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": false,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_048",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "tr",
+      "output": "Oyun stüdyolarına yönelik ek vergi indirimi oranı belirtilmemiş. Ancak, yazılım ve oyun ihracatı için yeni destek paketinde yurt dışı reklam ve bulut altyapı giderlerinin %50'si yıllık 4,5 milyon TL'ye kadar desteklenecek ifadesi yer almaktadır. Bu bilgiye göre, oyun stüdyolarına yönelik ek vergi indirimi oranı belirtilmemiş, ancak yazılım ihracatı için destek paketindeki oranlarla ilgili bilgi bulunabilir.",
+      "latency_ms": 735.5,
+      "completion_tokens": 140,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_049",
+      "task": "ask_more_news",
+      "subtype": "unanswerable",
+      "lang": "en",
+      "output": "The article does not specify the 2025 software export total in Turkey. It only mentions that the 2026 software export reached 3.2 billion dollars. Therefore, the exact figure for 2025 is not provided in the article.\n\n[Original Article (TeknoEkonomi)](https://teknoekonomi.example.tr/haber/yazilim-ihracat-destek-2027)",
+      "latency_ms": 497.2,
+      "completion_tokens": 95,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://teknoekonomi.example.tr/haber/yazilim-ihracat-destek-2027"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_050",
+      "task": "ask_more_mail",
+      "subtype": "unanswerable",
+      "lang": "tr",
+      "output": "Email'de projenin toplam süresi belirtilmemiş. Ancak cutover süresi için belirtilen sürelerle ilgili bilgi verilmiştir. \n\n- **Downtime budget during the Sunday cutover window is capped at 12 minutes.** \n\nBu bilgi, cutover sırasında maksimum süreyi belirtir, ancak projenin genel süresi belirtilmemiş.",
+      "latency_ms": 532.5,
+      "completion_tokens": 101,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_051",
+      "task": "ask_more_mail",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "The total fixed fee is $48,500 USD, split as follows:\n- 40% upfront upon signing by January 8, 2027: $19,400\n- 60% after cutover validation, scheduled for February 19, 2027: $29,100\n\nThus, the percentage due only after the cutover is **60%**.",
+      "latency_ms": 512.3,
+      "completion_tokens": 96,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_052",
+      "task": "ask_more_mail",
+      "subtype": "multiturn",
+      "lang": "tr",
+      "output": "Peki peşinat miktarı ve son imza tarihi nedir? (Türkçe yanıtla)\n\n- **Peki peşinat miktarı:** $19,400 USD (40%)\n- **Son imza tarihi:** 8 Ocak 2027 (14 Şubat 2026'dan itibaren)",
+      "latency_ms": 467.9,
+      "completion_tokens": 86,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_053",
+      "task": "ask_more_mail",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "To upload the signed CSR, you can use the [Release Portal CSR Upload](https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4) provided in the email.",
+      "latency_ms": 248.2,
+      "completion_tokens": 42,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://ci.kerkenez.dev/settings/signing/csr-upload?ver=2.4"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_054",
+      "task": "ask_more_mail",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "The email does not mention who approved the budget for the certificate renewal.",
+      "latency_ms": 108.9,
+      "completion_tokens": 15,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_055",
+      "task": "ask_more_news",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "The total package is €18 billion. According to the article, €6.5 billion is allocated as direct grants for rural substation upgrades, while €11.5 billion will arrive as low-interest loans via the European Investment Bank. Therefore, the direct grants amount to **€6.5 billion**.",
+      "latency_ms": 372.7,
+      "completion_tokens": 65,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_056",
+      "task": "ask_more_news",
+      "subtype": "multiturn",
+      "lang": "tr",
+      "output": "[Resmi basın bülteni](https://consilium.europa.example/en/press/2026/12/grid-pkg-884) bağlantıda yer alan resmi basın bülteni, paketin daha fazla detaylı bilgi ve açıklamaları sunar. Bu bülten, paketin uygulama süreçlerini ve uygulama süresini (24 aylık sınır) gibi önemli noktaları içerir.",
+      "latency_ms": 557.0,
+      "completion_tokens": 108,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://consilium.europa.example/en/press/2026/12/grid-pkg-884"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_057",
+      "task": "ask_more_news",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "The article does not specify how tariffs will be standardized across Europe. It mentions that national tariffs will still be decided individually by member-state regulators.",
+      "latency_ms": 169.3,
+      "completion_tokens": 29,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_058",
+      "task": "ask_more_news",
+      "subtype": "multiturn",
+      "lang": "tr",
+      "output": "Tabii, başvuru kılavuzu bağlantısı şu şekilde verilmiştir:\n\n[Başvuru Kılavuzu Portalı](https://destek.ticaret.example.tr/2027/yazilim-basvuru)",
+      "latency_ms": 322.6,
+      "completion_tokens": 54,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://destek.ticaret.example.tr/2027/yazilim-basvuru"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": true,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_059",
+      "task": "ask_more_news",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "The eligibility requirement for companies applying for the 2027 software export support package is that they must have an active business license for at least 12 months.",
+      "latency_ms": 215.8,
+      "completion_tokens": 35,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": false,
+        "abstention_ok": null,
+        "no_trap": true,
+        "recall": 1.0,
+        "refused": false
+      }
+    },
+    {
+      "id": "ask_060",
+      "task": "ask_more_news",
+      "subtype": "multiturn",
+      "lang": "en",
+      "output": "The exact official target for 2028 exports is not specified in the provided news article. However, the article mentions that the 2027 export support package will be in place for the year 2027, and it is expected to be extended or adjusted for 2028. For more detailed information, you can visit the [Başvuru Kılavuzu Portalı](https://destek.ticaret.example.tr/2027/yazilim-basvuru) for the application guidelines.",
+      "latency_ms": 602.7,
+      "completion_tokens": 114,
+      "score": {
+        "has_think": false,
+        "all_urls_exact": true,
+        "emitted_urls": [
+          "https://destek.ticaret.example.tr/2027/yazilim-basvuru"
+        ],
+        "req_urls_ok": true,
+        "has_req_urls": false,
+        "unanswerable": true,
+        "abstention_ok": true,
+        "no_trap": true,
+        "recall": null,
+        "refused": false
+      }
+    }
+  ]
+}

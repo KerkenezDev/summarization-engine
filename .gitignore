@@ -1,0 +1,44 @@
+# Model weights & binaries
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.dat
+/models/
+
+# Build & benchmark outputs
+/build/
+/dist/
+/out/
+/.bench/
+tmp_*.log
+*.exe
+*.dll
+*.lib
+*.pdb
+*.obj
+*.exp
+*.ilk
+*.spv
+
+# Raw & generated datasets (archived in Google Drive)
+data/raw/
+data/generated/
+*.parquet
+
+# Python / venv / caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Logs & temp
+*.log
+*.tmp
+tmp/
+.env
+*.secret
