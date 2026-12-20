@@ -33,16 +33,27 @@ if (-not $vkSdk -or -not (Test-Path (Join-Path $vkSdk "Bin\glslc.exe"))) {
 }
 Write-Host "[build] Using Vulkan SDK: $vkSdk"
 
-# 2. Locate VS 2022 vcvars64.bat
-$vcvarsCandidates = @(
-    "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat",
-    "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat",
-    "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat",
-    "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-)
-$vcvars = $vcvarsCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+# 2. Locate Visual Studio vcvars64.bat (vswhere first, then common VS 2022 paths)
+$vcvars = $null
+$vswhere = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
+if (Test-Path $vswhere) {
+    $vsInstall = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath | Select-Object -First 1
+    if ($vsInstall) {
+        $candidate = Join-Path $vsInstall "VC\Auxiliary\Build\vcvars64.bat"
+        if (Test-Path $candidate) { $vcvars = $candidate }
+    }
+}
 if (-not $vcvars) {
-    throw "VS 2022 vcvars64.bat not found! Install Visual Studio 2022 Build Tools with C++ workload."
+    $vcvarsCandidates = @(
+        "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat",
+        "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat",
+        "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat",
+        "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+    )
+    $vcvars = $vcvarsCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+}
+if (-not $vcvars) {
+    throw "Visual Studio vcvars64.bat not found! Install Visual Studio Build Tools with C++ workload."
 }
 Write-Host "[build] Using MSVC env: $vcvars"
 
