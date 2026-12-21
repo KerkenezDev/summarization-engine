@@ -12,9 +12,9 @@ Built to eliminate the regressions and setup friction of chasing rolling `llama.
 | **Model** | `kerkenez-sum-qwen3-1.7b-IQ4_XS.gguf` | **963.58 MB** | Apache 2.0 | Fine-tuned `Qwen/Qwen3-1.7B` + domain `imatrix` quant (`sha256: f17306dc...31f41`). Only `IQ4_XS` is shipped. |
 | **Total Bundle** | `dist/summarization-engine/` | **1,019.16 MB** | MIT + Apache 2.0 | Fits well inside GitHub Releases' 2 GiB single-asset cap |
 
-## Headline Results vs Previous Local Baseline (`Qwen2.5-3B.gguf`)
+## Headline Results vs Previous Local Baseline (`Qwen2.5-3B-Q4_K_S.gguf`)
 
-| Metric | Local `Qwen2.5-3B.gguf` | **Kerkenez `Qwen3-1.7B` (`IQ4_XS`)** | Delta |
+| Metric | Local `Qwen2.5-3B-Q4_K_S.gguf` | **Kerkenez `Qwen3-1.7B` (`IQ4_XS`)** | Delta |
 | :--- | ---: | ---: | ---: |
 | 220-case golden eval composite | 93.24 / 100 | **98.75 / 100** | **+5.51** |
 | Mail priority accuracy / macro F1 | 90.0% / 0.892 | **98.3% / 0.980** | **+8.3 pp / +0.088** |
